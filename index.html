@@ -67,7 +67,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card.done .p::after{content:"　✓ 已探索";color:#2f7f5f}
 .zone{max-width:1100px;margin:22px auto 8px;font-size:14px;color:var(--mute)}
 #title{position:fixed;inset:0;background:#8cc3e0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
-#title>svg{position:fixed}
+#title>svg{position:fixed;pointer-events:none}
+.tt{z-index:1}
 #title>svg{position:absolute;inset:0;width:100%;height:100%}
 .tt{position:relative;padding:calc(7vh + env(safe-area-inset-top,0px)) max(6vw,16px,env(safe-area-inset-right,0px)) 0 max(6vw,16px,env(safe-area-inset-left,0px));max-width:720px}
 .tt .k{color:#5a3f10;font-size:15px;margin:0 0 6px;display:flex;align-items:center;gap:8px}
@@ -178,7 +179,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <h1>林志倫<br>Jimmy Lin</h1>
     <p class="r">品牌整合企劃 PM｜品牌體驗・商業合作・數位服務</p>
     <p class="d">走進灰石城。牆內是現在的戰場，牆外是走過的遠征與下一站。</p>
-    <div class="b"><button class="btn main" id="go">出發探索</button><button class="btn" id="skip">直接看全部經歷</button></div>
+    <div class="b"><button class="btn main" id="go" disabled>地圖載入中…</button><button class="btn" id="skip" disabled>直接看全部經歷</button></div>
     <p class="c">電腦：WASD／方向鍵移動，E 查看。手機：拖曳移動，或點地圖上的地點。</p>
   </div>
 </section>
@@ -332,7 +333,7 @@ const ground=mk(WW,WH,(g)=>{
  const road=(pts,w,c)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();};
  const roads=[[[1000,610],[1000,1330]],[[1000,1060],[500,960],[500,830]],[[1000,1060],[1490,960],[1490,850]],[[1000,1060],[450,1180],[450,1300]],[[1000,1060],[1540,1180],[1540,1300]],[[1000,720],[740,760]],[[1000,720],[1260,770]],[[1000,1442],[1000,1500]],[[1000,1442],[1240,1442]],[[1000,600],[1000,470]],[[200,470],[330,470],[680,440],[1000,470],[1340,440],[1720,470],[1860,450]],[[330,470],[330,452]],[[680,440],[680,412]],[[1340,440],[1340,412]]];
  roads.forEach(r=>road(r,52,'#b39e78'));roads.forEach(r=>road(r,42,'#d8c69e'));
- for(let i=0;i<5000;i++){const x=rnd()*WW,y=rnd()*WH;const d=g.getImageData(x|0,y|0,1,1).data;if(d[0]>210&&d[0]<222&&d[1]>190){g.fillStyle=rnd()<.5?'#c6b38c':'#e6d7b2';g.fillRect(x,y,5,3);}}
+ const ID=g.getImageData(0,0,WW,WH).data;for(let i=0;i<5000;i++){const x=rnd()*WW,y=rnd()*WH;const o=((y|0)*WW+(x|0))*4,d=[ID[o],ID[o+1]];if(d[0]>210&&d[0]<222&&d[1]>190){g.fillStyle=rnd()<.5?'#c6b38c':'#e6d7b2';g.fillRect(x,y,5,3);}}
  g.fillStyle='#d8c69e';g.beginPath();g.arc(1000,1060,160,0,7);g.fill();
  g.strokeStyle='#c3b088';g.lineWidth=3;for(let r=40;r<160;r+=24){g.beginPath();g.arc(1000,1060,r,0,7);g.stroke();}
  g.strokeStyle='#b39e78';g.lineWidth=6;g.beginPath();g.arc(1000,1060,160,0,7);g.stroke();
@@ -516,7 +517,7 @@ function tap(px,py){const vw=VW/Z,vh=VH/Z;let cx=Math.max(0,Math.min(WW-vw,S.x-v
 function snap(){return{x:S.x,y:S.y,found:[...S.found],started:S.started};}
 if(hot&&hot.snapshot)try{hot.snapshot(snap);}catch(e){}
 function start(){if(S.started)return;S.started=true;$('title').hidden=true;near_=undefined;toast('先到右手邊的營房認識我，再往北穿過廣場走到城門。');}
-$('go').onclick=start;$('skip').onclick=()=>{start();openList();};
+$('go').onclick=start;$('go').disabled=false;$('skip').disabled=false;$('go').textContent='出發探索';$('skip').onclick=()=>{start();openList();};
 function boot(d){d=d||{};if(d.found)d.found.forEach(f=>S.found.add(f));if(typeof d.x==='number'){S.x=d.x;S.y=d.y;}$('cnt').textContent=S.found.size;if(d.started){S.started=true;$('title').hidden=true;}requestAnimationFrame(frame);}
 if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
 }
