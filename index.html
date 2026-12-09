@@ -181,7 +181,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     </g>
   </svg>
   <div class="tt">
-    <p class="k"><svg viewBox="0 0 40 44"><use href="#crest"/></svg>提燈斥候團・遠征紀錄<span style="opacity:.45;font-size:11px;margin-left:6px">v4</span></p>
+    <p class="k"><svg viewBox="0 0 40 44"><use href="#crest"/></svg>提燈斥候團・遠征紀錄</p>
     <h1>林志倫<br>Jimmy Lin</h1>
     <p class="r">品牌整合企劃 PM｜品牌體驗・商業合作・數位服務</p>
     <p class="d">走進灰石城。牆內是現在的戰場，牆外是走過的遠征與下一站。</p>
@@ -191,7 +191,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </section>
 
 <script>
-{
+(function(){
 const WW=2000,WH=1640;
 const $=id=>document.getElementById(id);
 const cv=$('game'),ctx=cv.getContext('2d');
@@ -526,7 +526,7 @@ function start(){if(S.started)return;S.started=true;$('title').hidden=true;near_
 $('go').onclick=start;$('go').disabled=false;$('skip').disabled=false;$('go').textContent='出發探索';$('skip').onclick=()=>{start();openList();};
 function boot(d){d=d||{};if(d.found)d.found.forEach(f=>S.found.add(f));if(typeof d.x==='number'){S.x=d.x;S.y=d.y;}$('cnt').textContent=S.found.size;if(d.started){S.started=true;$('title').hidden=true;}requestAnimationFrame(frame);}
 if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
-}
+})();
 </script>
 
 </body></html>
