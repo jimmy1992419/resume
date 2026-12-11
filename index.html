@@ -148,7 +148,7 @@ svg[data-p="1"] .pose[data-p="1"],svg[data-p="2"] .pose[data-p="2"],svg[data-p="
 svg[data-p="1"] .face[data-p="1"],svg[data-p="2"] .face[data-p="2"],svg[data-p="3"] .face[data-p="3"],svg[data-p="4"] .face[data-p="4"]{display:inline}
 svg[data-p="3"] .blush,svg[data-p="4"] .blush{display:none}
 .cc-card{background:#fffaf0;border:2px solid #b8975a;border-radius:12px;box-shadow:0 0 0 4px #fffaf0,0 0 0 6px #d8c49a,0 8px 24px #5a3f1022;padding:18px 20px;max-height:100%;overflow:auto;-webkit-user-select:text;user-select:text}
-.cc-card h3{font:900 13px "Noto Sans TC",sans-serif;letter-spacing:.12em;color:#8a6420;margin:14px 0 8px}
+.cc-card h3{font:900 12.5px "Noto Sans TC",sans-serif;letter-spacing:.12em;color:#8a6420;margin:12px 0 6px}
 .cc-card h3:first-child{margin-top:0}
 .cc-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed #e2d5b8;font-size:15px}
 .cc-row span{color:#6b6256}.cc-row b{text-align:right}
@@ -158,7 +158,9 @@ svg[data-p="3"] .blush,svg[data-p="4"] .blush{display:none}
 .cc-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
 .cc-chips span{border:1px solid #8cbab5;background:#e6f2ef;color:#1f5a57;border-radius:14px;padding:2px 10px}
 .cc-chips i{color:#b8975a;font-style:normal}
-.cc-bar{display:grid;grid-template-columns:5.5em 1fr 2.2em;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.cc-id b{display:block;font:900 20px "Noto Serif TC",serif;color:#2a2520}.cc-id span{font-size:13px;color:#6b6256}
+.cc-bars{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+.cc-bar{display:grid;grid-template-columns:5.2em 1fr 1.8em;gap:6px;align-items:center;font-size:12.5px;margin:3px 0}
 .cc-bar div{height:9px;background:#efe3c6;border-radius:5px;overflow:hidden}
 .cc-bar div i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e0902a,#c4561a);border-radius:5px;transition:width .9s ease}
 .cc-bar b{color:#8a6420;text-align:right}
@@ -171,7 +173,10 @@ svg[data-p="3"] .blush,svg[data-p="4"] .blush{display:none}
  #cc{gap:8px;padding-left:14px;padding-right:14px}
  .cc-stage{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:10px}
  .cc-hero{max-height:none}
- .cc-card{max-height:24vh;padding:12px 14px}
+ .cc-card{max-height:36vh;padding:10px 12px}
+ .cc-card h3{margin:8px 0 4px;font-size:12px}.cc-id b{font-size:17px}.cc-id span{font-size:12px}.cc-lv b{font-size:20px}.cc-lv{margin:0}
+ .cc-chips{font-size:12px;gap:4px}.cc-chips span{padding:1px 8px}
+ .cc-bars{column-gap:10px}.cc-bar{grid-template-columns:5.6em 1fr 1.5em;font-size:11px;margin:1px 0;gap:4px}.cc-bar div{height:7px}
  .cc-row{font-size:14px;padding:4px 0}
  .cc-tag{font-size:16px}.cc-skip{font-size:13px}
  #ccText{font-size:16px;min-height:3.2em;margin-bottom:6px}
@@ -184,6 +189,10 @@ svg[data-p="3"] .blush,svg[data-p="4"] .blush{display:none}
  .cc-talk{padding:12px 16px 8px}
  .cc-top{min-height:0}.cc-skip{min-height:32px}
 }
+@media(max-width:760px),(max-aspect-ratio:4/5),(max-height:700px){.cc-card>div:not(.cc-id):not(.cc-new){display:none}.cc-id h3{display:none}.cc-card{overflow:hidden}}
+@media(max-width:400px){.cc-long{display:none}}
+.cc-tag,.cc-step{white-space:nowrap}
+@media(max-height:500px) and (orientation:landscape){.cc-card{padding:8px 12px}.cc-card h3{margin:4px 0 2px;font-size:11px}.cc-id b{font-size:15px}.cc-id span{display:none}.cc-lv b{font-size:18px}.cc-lv{margin:0}.cc-chips{font-size:11px;gap:4px}.cc-chips span{padding:0 7px}.cc-bars{grid-template-columns:1fr 1fr 1fr;column-gap:8px}.cc-bar{grid-template-columns:5.4em 1fr 1.5em;font-size:10.5px;margin:0;gap:3px}.cc-bar div{height:6px}.cc-row{font-size:12px;padding:2px 0}}
 @media(prefers-reduced-motion:reduce){.cc-hero svg.pop,.cc-new{animation:none}.cc-bar div i{transition:none}}
 .gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 16px;padding-bottom:4px;-webkit-overflow-scrolling:touch}
 .gal figure{flex:0 0 86%;margin:0;scroll-snap-align:start}
@@ -276,7 +285,7 @@ svg[data-p="3"] .blush,svg[data-p="4"] .blush{display:none}
   </div>
 </section>
 <section id="cc" hidden aria-label="角色建立">
-  <div class="cc-top"><span class="cc-tag">角色建立</span><span class="cc-step"><b id="ccNum">1</b> / 4</span><button class="cc-skip" id="ccSkip">略過，直接進入遊戲</button><button class="btn snd">🔊</button></div>
+  <div class="cc-top"><span class="cc-tag">角色建立</span><span class="cc-step"><b id="ccNum">1</b> / 4</span><button class="cc-skip" id="ccSkip">略過<span class="cc-long">，直接進入遊戲</span></button><button class="btn snd">🔊</button></div>
   <div class="cc-stage">
     <div class="cc-hero">
       <div class="cc-glow"></div>
@@ -907,10 +916,10 @@ const CC=[
 let ccStep=0,ccOpen=false,ccTimer=null,ccTyping=false;
 function ccCard(step){
  const nw=k=>k===step?' cc-new':'';
- let h=`<div class="${nw(0).trim()}"><h3>角色資料</h3><div class="cc-row"><span>名字</span><b>林志倫 Jimmy Lin</b></div><div class="cc-row"><span>職業</span><b>品牌整合企劃 PM</b></div><div class="cc-row"><span>所屬</span><b>提燈斥候團</b></div></div>`;
+ let h=`<div class="cc-id${nw(0)}"><h3>角色資料</h3><b>林志倫 Jimmy Lin</b><span>職業：品牌整合企劃 PM・所屬：提燈斥候團</span></div>`;
  if(step>=1)h+=`<div class="${nw(1).trim()}"><h3>等級與經歷</h3><div class="cc-lv"><b>Lv.10</b><span>逾 10 年整合企劃</span></div><div class="cc-chips"><span>越昇國際</span><i>→</i><span>聯合線上</span><i>→</i><span>超人氣新媒體</span><i>→</i><span>台北市電腦公會</span></div></div>`;
- if(step>=2)h+=`<div class="${nw(2).trim()}"><h3>屬性（自評・10 分制）</h3>${RADAR.map(r=>`<div class="cc-bar"><span>${r[0]}</span><div><i data-w="${r[1]*10}"></i></div><b>${r[1]}</b></div>`).join('')}</div>`;
- if(step>=3)h+=`<div class="${nw(3).trim()}"><h3>狀態</h3><div class="cc-row"><span>目標</span><b>回到品牌端・整合型專案</b></div><div class="cc-row"><span>準備</span><b style="color:#2f7f5f">✓ 隨時可以出發</b></div></div>`;
+ if(step>=2)h+=`<div class="${nw(2).trim()}"><h3>屬性（自評・10 分制）</h3><div class="cc-bars">${RADAR.map(r=>`<div class="cc-bar"><span>${r[0]}</span><div><i data-w="${r[1]*10}"></i></div><b>${r[1]}</b></div>`).join('')}</div></div>`;
+ if(step>=3)h+=`<div class="${nw(3).trim()}"><h3>狀態</h3><div class="cc-row"><span>目標：回到品牌端・整合型專案</span><b style="color:#2f7f5f">✓ 準備出發</b></div></div>`;
  return h;
 }
 function ccShow(){
@@ -920,7 +929,7 @@ function ccShow(){
  const card=$('ccCard');card.innerHTML=ccCard(ccStep);
  const bars=card.querySelectorAll('.cc-bar i');
  if(ccStep===2){requestAnimationFrame(()=>requestAnimationFrame(()=>bars.forEach(b=>b.style.width=b.dataset.w+'%')));}else bars.forEach(b=>{b.style.transition='none';b.style.width=b.dataset.w+'%';});
- const nw=card.querySelector('.cc-new');if(nw&&card.scrollHeight>card.clientHeight)card.scrollTop=nw.offsetTop-8;
+ card.scrollTop=0;
  $('ccNext').textContent=ccStep===CC.length-1?'開始遠征 ▶':'下一頁 ▶';
  const txt=CC[ccStep].t,el=$('ccText');clearInterval(ccTimer);
  if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=txt;ccTyping=false;return;}
