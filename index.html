@@ -34,7 +34,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn:hover{border-color:var(--brass)}
 .btn.main{background:#e0702a;border-color:#e0702a;color:#fff;font-weight:700}
 .btn.main:hover{background:#c95f1e}
-#mini{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:170px;height:175px;border:2px solid #fffaf0;border-radius:8px;background:#cfe3ec;pointer-events:none;box-shadow:0 2px 10px #0003}
+#mini{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:170px;height:157px;border:2px solid #fffaf0;border-radius:8px;background:#cfe3ec;pointer-events:none;box-shadow:0 2px 10px #0003}
 .hint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));margin:0;font-size:13px;color:var(--ink);background:#fffaf0dd;padding:6px 12px;border-radius:20px;white-space:nowrap;pointer-events:none}
 #prompt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(64px + env(safe-area-inset-bottom,0px));background:#fffaf0f2;border:1px solid var(--brass);border-radius:10px;padding:10px 16px;box-shadow:0 2px 12px #0002;font-size:15px;display:flex;gap:10px;align-items:center;max-width:calc(100vw - 32px)}
 #prompt kbd{background:var(--brass);color:#fff;border-radius:4px;padding:1px 7px;font:700 14px system-ui}
@@ -119,7 +119,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  .tt .d{margin-bottom:12px;font-size:14px}
  .tt .c{display:none}
  .btn{min-height:40px;padding:6px 12px}
- #mini{width:110px;height:113px}
+ #mini{width:110px;height:101px}
  .hint{display:none}
  #panel{padding-top:calc(14px + env(safe-area-inset-top,0px))}
  #panel h2{font-size:24px}
@@ -201,7 +201,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="count">已探索 <b id="cnt">0</b> / <span id="tot">10</span></div>
   <button class="btn" id="btnList">遠征名錄</button>
 </header>
-<canvas id="mini" width="340" height="350"></canvas>
+<canvas id="mini" width="340" height="313"></canvas>
 <p class="hint" id="hint">WASD／方向鍵移動・Shift 奔跑・E 查看・M 名錄・也能直接點地圖移動</p>
 <div id="prompt" hidden><kbd>E</kbd><span>查看 <b id="pName"></b></span></div>
 <button id="act" hidden>查看</button>
@@ -348,8 +348,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <script>
 (function(){
-const WW=2000,WH=1640,Y0=-420;
-const NROAD=[[90,470],[200,420],[330,232],[440,236],[560,110],[620,-90],[720,-98],[830,-96],[1000,-200],[1170,-100],[1280,-98],[1390,-96],[1500,90],[1520,250],[1640,252],[1520,410],[1260,470],[1000,470]];
+const WW=2000,WH=1640,Y0=-200;
+const NROAD=[[90,470],[200,420],[320,312],[430,316],[520,180],[600,92],[710,94],[850,74],[960,72],[1070,74],[1160,180],[1170,292],[1280,292],[1200,430],[1000,470]];
 const $=id=>document.getElementById(id);
 const cv=$('game'),ctx=cv.getContext('2d');
 let DPR=1,VW=0,VH=0,Z=1,vign=null;
@@ -358,24 +358,24 @@ const mk=(w,h,fn)=>{const c=document.createElement('canvas');c.width=Math.ceil(w
 
 /* ---------- résumé content ---------- */window.__st='résumé content';
 const PL=[
-{id:'camp1',zone:'out',name:'第一營地',topic:'越昇國際',x:330,y:232,sum:'2016 – 2017・實體活動與通路行銷',
+{id:'camp1',zone:'out',name:'第一營地',topic:'越昇國際',x:320,y:312,sum:'2016 – 2017・實體活動與通路行銷',
  period:'行銷企劃・2016.03 – 2017.05',
  lead:'職涯的第一段遠征：從實體活動與通路現場開始，學會把品牌帶到消費者面前。',
  h:'重點',items:['實體活動策展','通路活動規劃','社群經營'],
  tags:['活動策展','通路行銷','社群經營']},
-{id:'camp2',zone:'out',name:'第二營地',topic:'聯合線上',x:720,y:-98,sum:'2017 – 2022・近千萬元級專案收益',
+{id:'camp2',zone:'out',name:'第二營地',topic:'聯合線上',x:600,y:92,sum:'2017 – 2022・近千萬元級專案收益',
  period:'數位行銷專案企劃・2017.07 – 2022.02',
  lead:'五年間負責大型廣告、公部門標案、數位策展與互動活動，能獨立撰寫服務建議書。',
  stats:[['近千萬元','累積專案收益'],['5 年','品牌與公部門專案']],
  h:'合作品牌與單位',items:['Adidas、Nike CNY、Men’s Biore、百威 NBA','國泰優惠 APP、力麗觀光','桃園市政府文化局數位策展、新北市水利局、農會茶旅行'],
  tags:['標案建議書','數位策展','互動活動','品牌整合行銷']},
-{id:'camp3',zone:'out',name:'第三營地',topic:'超人氣新媒體',x:1280,y:-98,sum:'2022 – 2024・遊戲上市與線上線下活動',
+{id:'camp3',zone:'out',name:'第三營地',topic:'超人氣新媒體',x:960,y:72,sum:'2022 – 2024・遊戲上市與線上線下活動',
  period:'資深行銷企劃・2022.04 – 2024.02',
  lead:'負責遊戲上市宣傳與網紅影音合作，並把 APP 社群互動延伸成實體活動。',
  stats:[['逾百萬元','遊戲上市宣傳預算']],
  h:'重點',items:['執行預算逾百萬元的遊戲上市宣傳（合金彈頭：覺醒）與網紅影音合作','規劃 Omi 小心肝俱樂部線上線下整合活動，將 APP 互動延伸為實體體驗'],
  tags:['遊戲娛樂','網紅合作','線上線下整合']},
-{id:'camp4',zone:'out',name:'第四營地',topic:'台北市電腦公會',x:1640,y:252,sum:'2024 – 至今・資訊月與科技展會',
+{id:'camp4',zone:'out',name:'第四營地',topic:'台北市電腦公會',x:1280,y:292,sum:'2024 – 至今・資訊月與科技展會',
  period:'企劃・2024.03 – 至今',
  lead:'目前的遠征：在台北市電腦公會負責資訊月暨臺灣教育科技展的企劃，從品牌轉型、數位服務、商業合作到活動策展都參與其中。',
  h:'工作重點',items:['資訊月品牌轉型：由 3C 展售轉向科技學習平台','會員行銷平台建置 PM','商業合作與招商、異業贊助','活動策展：主題館、講座論壇與交流活動'],
@@ -467,7 +467,7 @@ prop(970,1040,60,34,120,20,(g,w,d)=>{shadow(g,w,d);g.fillStyle='#b7b0a3';g.fillR
 B.plaza={x:970,y:1040,w:60,d:34,top:1040-120};fires.push([1029,936,.45]);lights.push([1029,930,150,'#ff9a48']);
 // camps
 function tent(x,y,c){prop(x,y,70,34,60,14,(g,w,d)=>{shadow(g,w,d);g.fillStyle=c;g.beginPath();g.moveTo(-4,d);g.lineTo(w/2,-40);g.lineTo(w+4,d);g.fill();g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.moveTo(w/2,-40);g.lineTo(w+4,d);g.lineTo(w/2+6,d);g.fill();g.fillStyle='#1d1712';g.beginPath();g.moveTo(w/2-10,d);g.lineTo(w/2,d-26);g.lineTo(w/2+10,d);g.fill();});}
-[['camp1',330,180],['camp2',720,-150],['camp3',1280,-150],['camp4',1640,200]].forEach(([id,cx,cy],i)=>{tent(cx-95,cy-30,'#9c8763');tent(cx+25,cy-36,'#7f7058');fires.push([cx,cy+14,.8]);lights.push([cx,cy+10,120,'#ff9a48']);flags.push([cx-60,cy-78,['#2f7f7a','#a83c2c','#d6b26a','#4f6690'][i]]);B[id]={x:cx-110,y:cy-50,w:220,d:70,top:cy-110};});
+[['camp1',320,260],['camp2',600,40],['camp3',960,20],['camp4',1280,240]].forEach(([id,cx,cy],i)=>{tent(cx-95,cy-30,'#9c8763');tent(cx+25,cy-36,'#7f7058');fires.push([cx,cy+14,.8]);lights.push([cx,cy+10,120,'#ff9a48']);flags.push([cx-60,cy-78,['#2f7f7a','#a83c2c','#d6b26a','#4f6690'][i]]);B[id]={x:cx-110,y:cy-50,w:220,d:70,top:cy-110};});
 // sign post
 prop(150,420,10,8,70,40,(g)=>{g.fillStyle='#4a3524';g.fillRect(0,-60,8,68);g.fillStyle='#8a6a45';g.beginPath();g.moveTo(-20,-56);g.lineTo(40,-56);g.lineTo(50,-46);g.lineTo(40,-36);g.lineTo(-20,-36);g.fill();g.fillStyle='#1d1712';g.font='700 13px "Noto Sans TC",sans-serif';g.fillText('經歷之路 ↗',-18,-41);},false);
 // north wall with gate
@@ -482,7 +482,7 @@ const pine=[0,1,2].map(v=>mk(64,110,(g)=>{g.fillStyle='rgba(0,0,0,.3)';g.beginPa
 const oak=mk(80,96,(g)=>{g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(40,90,24,7,0,0,7);g.fill();g.fillStyle='#3a2a1e';g.fillRect(36,56,8,34);[[40,40,26,'#4f8a3e'],[24,50,18,'#4f8a3e'],[56,50,18,'#4f8a3e'],[34,34,14,'#6aa852'],[50,40,12,'#6aa852']].forEach(([x,y,r,c])=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill();});});
 function dseg(x,y,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy);}
 function near(x,y){for(let i=1;i<NROAD.length;i++)if(dseg(x,y,NROAD[i-1],NROAD[i])<56)return true;if(y>520&&y<640)return true;if(Math.abs(x-1000)<70&&y>400)return true;for(const k in B){const b=B[k];if(x>b.x-70&&x<b.x+b.w+70&&y>b.y-40&&y<b.y+b.d+90)return true;}return false;}
-for(let i=0;i<230;i++){const x=20+rnd()*1960,y=Y0+170+rnd()*(540-Y0-170);if(near(x,y))continue;const s=pine[i%3];props.push({spr:s,dx:x-32,dy:y-104,base:y});}
+for(let i=0;i<170;i++){const x=20+rnd()*1960,y=Y0+170+rnd()*(540-Y0-170);if(near(x,y))continue;const s=pine[i%3];props.push({spr:s,dx:x-32,dy:y-104,base:y});}
 [[230,700],[290,940],[650,1000],[780,1230],[300,1440],[640,1450],[1440,1480],[1700,1450],[1760,980],[1300,1000],[1720,700],[620,880],[1200,1220],[230,1080],[1770,1200],[820,1480]].forEach(([x,y])=>props.push({spr:oak,dx:x-40,dy:y-90,base:y}));
 
 /* ---------- ground ---------- */window.__st='ground';
@@ -508,8 +508,8 @@ const groundTop=mk(WW,-Y0,(g)=>{
  for(let i=0;i<900;i++){const x=rnd()*WW,y=rnd()*-Y0;g.fillStyle=['#7aa657','#628c45','#86b062','#6a9649'][i%4];g.beginPath();g.ellipse(x,y,4+rnd()*16,2+rnd()*6,0,0,7);g.fill();}
  g.save();g.translate(0,-Y0);g.lineCap='round';g.lineJoin='round';[[52,'#b39e78'],[42,'#d8c69e']].forEach(([w,c])=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();NROAD.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();});g.restore();
  const col=(x,b,s,a)=>{g.save();g.translate(x,b);g.scale(s,s);g.globalAlpha=a*.8;g.fillStyle='#7f97a8';g.beginPath();[[-30,0],[-22,-150],[-38,-150],[-46,-260],[-60,-300],[-52,-330],[-24,-350],[-18,-380],[0,-405],[18,-380],[24,-350],[52,-330],[60,-300],[46,-260],[38,-150],[22,-150],[30,0],[8,0],[4,-140],[-4,-140],[-8,0]].forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.fill();g.restore();};
- col(1640,92,.4,.55);col(240,88,.38,.5);col(520,112,.52,.8);col(1190,108,.48,.75);col(1920,84,.32,.45);col(860,80,.3,.4);
- const fg=g.createLinearGradient(0,0,0,170);fg.addColorStop(0,'rgba(215,232,240,.75)');fg.addColorStop(.7,'rgba(228,240,243,.55)');fg.addColorStop(1,'rgba(230,240,240,0)');g.fillStyle=fg;g.fillRect(0,0,WW,170);
+ col(1640,150,.3,.55);col(240,146,.28,.5);col(520,162,.36,.8);col(1190,158,.34,.75);col(1920,140,.24,.45);col(860,136,.22,.4);
+ const fg=g.createLinearGradient(0,0,0,120);fg.addColorStop(0,'rgba(215,232,240,.75)');fg.addColorStop(.7,'rgba(228,240,243,.55)');fg.addColorStop(1,'rgba(230,240,240,0)');g.fillStyle=fg;g.fillRect(0,0,WW,120);
 });
 props.sort((a,b)=>a.base-b.base);
 PL.forEach(p=>{const b=B[p.id];p.ty=b.top-18;p.bx=b.x+b.w/2;});
@@ -568,7 +568,7 @@ function drawPlayer(g){
 function fire(g,x,y,s){g.save();g.translate(x,y);g.scale(s,s);g.fillStyle='#3a2a1e';g.fillRect(-12,-2,24,5);g.globalCompositeOperation='lighter';for(let i=0;i<5;i++){const f=Math.sin(T*9+i*1.7)*.5+.5;g.fillStyle=['#a8361a','#e0682a','#f59a3a','#ffd07a','#e0682a'][i];g.beginPath();g.ellipse((i-2)*3.5,-8-f*4,5-Math.abs(i-2),10+f*7-Math.abs(i-2)*2,0,0,7);g.fill();}g.restore();}
 function flag(g,x,y,c){g.fillStyle='#3a2a1c';g.fillRect(x-1.5,y,3,70);g.fillStyle=c;g.beginPath();g.moveTo(x+1,y+2);for(let i=0;i<=6;i++){g.lineTo(x+1+i*6,y+2+Math.sin(T*4-i*.8)*2.5);}for(let i=6;i>=0;i--){g.lineTo(x+1+i*6,y+20+Math.sin(T*4-i*.8)*2.5);}g.fill();}
 const embers=Array.from({length:110},()=>[rnd()*WW,rnd()*WH,rnd()*6.28,.4+rnd()]);
-const wisps=Array.from({length:14},()=>[rnd()*WW,Y0+60+rnd()*320,120+rnd()*200,rnd()*.5+.2]);
+const wisps=Array.from({length:12},()=>[rnd()*WW,Y0+40+rnd()*220,120+rnd()*200,rnd()*.5+.2]);
 const smoke=Array.from({length:10},(_,i)=>i/10);
 
 function render(){
@@ -729,7 +729,7 @@ $('ccSkip').onclick=ccFinish;
 /* ---------- start / persistence ---------- */window.__st='start / persistence';
 function snap(){return{x:S.x,y:S.y,found:[...S.found],started:S.started};}
 if(hot&&hot.snapshot)try{hot.snapshot(snap);}catch(e){}
-function start(){if(S.started)return;S.started=true;$('title').hidden=true;near_=undefined;toast('從西南角出發：沿著小路往北走過四個營地看我的經歷，最後從城門進城認識核心能力。');}
+function start(){if(S.started)return;S.started=true;$('title').hidden=true;near_=undefined;toast('從西南角出發：沿著小路走過四個營地看我的經歷，最後從城門進城認識核心能力。');}
 $('go').onclick=openCC;$('go').disabled=false;$('skip').disabled=false;$('go').textContent='出發探索';$('skip').onclick=()=>{start();openList();};
 function boot(d){d=d||{};if(d.found)d.found.forEach(f=>S.found.add(f));if(typeof d.x==='number'){S.x=d.x;S.y=d.y;}$('cnt').textContent=S.found.size;if(d.started){S.started=true;$('title').hidden=true;}requestAnimationFrame(frame);}
 if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
