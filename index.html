@@ -106,6 +106,8 @@ button{font:inherit;color:inherit;cursor:pointer}
  .phead::before{content:'';position:absolute;top:6px;left:50%;width:42px;height:5px;border-radius:3px;background:#cbbd9f;transform:translateX(-50%)}
  #panel{overscroll-behavior:contain}
  #mini,.hint{display:none}
+ #mapb{display:grid!important}
+ body.mapon #mini{display:block;top:calc(66px + env(safe-area-inset-top,0px));bottom:auto;left:10px;width:min(50vw,230px);height:auto;aspect-ratio:340/313;opacity:.95;box-shadow:0 4px 16px #0004}
  .who>span{display:none}
  .count{font-size:13px}
  #prompt{bottom:auto;top:calc(70px + env(safe-area-inset-top,0px));font-size:14px}
@@ -114,6 +116,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 #atkb{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(122px + env(safe-area-inset-bottom,0px));width:78px;height:78px;border-radius:50%;background:#a83c2c;border:3px solid #fff;color:#fff;font-weight:700;font-size:16px;box-shadow:0 0 0 6px #a83c2c33;touch-action:manipulation}
 .atkc b{color:#a83c2c!important}.atkc.bump{animation:atkb .6s ease}@keyframes atkb{30%{transform:scale(1.35)}}
+#mapb{display:none;position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:#fffaf0;border:2px solid #b8975a;box-shadow:0 2px 10px #0003;place-items:center;align-content:center;font-size:20px;line-height:1;padding:0;touch-action:manipulation}
+#mapb span{display:block;font-size:10.5px;color:#5a3f10;margin-top:2px}
+#mapb[aria-pressed="true"]{background:#2f7f7a;border-color:#2f7f7a}#mapb[aria-pressed="true"] span{color:#fff}
+#mapb[hidden]{display:none!important}
 @media(hover:hover) and (pointer:fine){#act,#atkb{display:none!important}}
 @media(max-width:640px){
  .hud{background:#f7f1e3f2;box-shadow:0 1px 10px #0002;gap:8px;padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:8px}
@@ -121,7 +127,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  .who b{font-size:16px;white-space:nowrap}
  .count{white-space:nowrap}
  .hud .btn{padding:6px 10px;min-height:40px;font-size:14px}
- .hint{display:block!important;left:max(12px,env(safe-area-inset-left,0px));transform:none;max-width:calc(100vw - 130px);white-space:normal;font-size:12px;line-height:1.4;bottom:calc(16px + env(safe-area-inset-bottom,0px));transition:opacity .5s}
+ .hint{display:block!important;left:max(84px,env(safe-area-inset-left,0px));transform:none;max-width:calc(100vw - 130px);white-space:normal;font-size:12px;line-height:1.4;bottom:calc(16px + env(safe-area-inset-bottom,0px));transition:opacity .5s}
  .hint.gone{opacity:0}
  #act{width:72px;height:72px;font-size:16px}
  .tt{padding-top:calc(5vh + env(safe-area-inset-top,0px));padding-bottom:28px}
@@ -253,6 +259,7 @@ svg[data-p="3"] .blush,svg[data-p="4"] .blush{display:none}
 <div id="prompt" hidden><kbd>E</kbd><span>查看 <b id="pName"></b></span></div>
 <button id="act" hidden>查看</button>
 <button id="atkb" hidden>斬擊</button>
+<button id="mapb" aria-pressed="false" aria-label="顯示地圖">🗺<span>地圖</span></button>
 <div id="toast"></div>
 
 <aside id="panel" hidden aria-live="polite">
@@ -841,7 +848,7 @@ function render(){
 }
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
 const mini=$('mini'),mg=mini.getContext('2d');
-function drawMini(cx,cy,vw,vh){if(VW<=640)return;const k=340/WW,o=-Y0;mg.drawImage(groundTop,0,0,WW,o,0,0,340,o*k);mg.drawImage(ground,0,0,WW,WH,0,o*k,340,WH*k);PL.forEach(p=>{mg.fillStyle=S.found.has(p.id)?'#6aa892':'#f08a3c';mg.beginPath();mg.arc(p.bx*k,(p.y+o)*k,6,0,7);mg.fill();});mg.strokeStyle='rgba(255,255,255,.95)';mg.lineWidth=2;mg.strokeRect(cx*k,(cy+o)*k,vw*k,vh*k);mg.fillStyle='#fff';mg.beginPath();mg.arc(S.x*k,(S.y+o)*k,5,0,7);mg.fill();}
+function drawMini(cx,cy,vw,vh){if(VW<=640&&!document.body.classList.contains('mapon'))return;const k=340/WW,o=-Y0;mg.drawImage(groundTop,0,0,WW,o,0,0,340,o*k);mg.drawImage(ground,0,0,WW,WH,0,o*k,340,WH*k);PL.forEach(p=>{mg.fillStyle=S.found.has(p.id)?'#6aa892':'#f08a3c';mg.beginPath();mg.arc(p.bx*k,(p.y+o)*k,6,0,7);mg.fill();});GI.forEach(g=>{if(g.st==='fall'||g.st==='dead')return;mg.fillStyle='#a83c2c';mg.beginPath();mg.arc(g.x*k,(g.y+o)*k,7,0,7);mg.fill();mg.strokeStyle='#fff';mg.lineWidth=2;mg.stroke();});mg.strokeStyle='rgba(255,255,255,.95)';mg.lineWidth=2;mg.strokeRect(cx*k,(cy+o)*k,vw*k,vh*k);mg.fillStyle='#fff';mg.beginPath();mg.arc(S.x*k,(S.y+o)*k,5,0,7);mg.fill();}
 
 /* ---------- loop ---------- */window.__st='loop';
 let last=performance.now();
@@ -850,6 +857,7 @@ function update(dt){
  AU.setScene(!S.started?'title':(nearGiant(380)?'battle':(S.y<560?'field':'town')));
  updGiants(dt);
  $('atkb').hidden=!(touch&&S.started&&!panelOpen&&nearGiant(150));
+ $('mapb').hidden=!S.started||panelOpen;
  let vx=0,vy=0;
  if(!panelOpen&&S.started){
   if(keys.ArrowLeft||keys.KeyA)vx-=1;if(keys.ArrowRight||keys.KeyD)vx+=1;if(keys.ArrowUp||keys.KeyW)vy-=1;if(keys.ArrowDown||keys.KeyS)vy+=1;
@@ -911,6 +919,7 @@ function toast(m){const t=$('toast');t.textContent=m;t.style.opacity=1;clearTime
 
 /* ---------- list ---------- */
 const LOG=[
+ ['v2.8','2026-12-12',['手機版新增地圖按鈕：可邊看小地圖邊移動、斬殺巨人']],
  ['v2.7','2026-12-12',['手機上的地點視窗可以往下滑動關閉']],
  ['v2.6','2026-12-12',['地點面板可用 ◀ ▶ 直接切換地點（電腦也可用鍵盤 ← →）','修正面板關閉按鈕跑版','遠征名錄加入版本資訊與更新紀錄']],
  ['v2.5','2026-12-11',['角色建立資料卡精簡，固定從頂端顯示、不需捲動']],
@@ -948,6 +957,9 @@ addEventListener('keyup',e=>{keys[e.code]=false;});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;});
 $('act').onclick=()=>{if(near_)openPanel(near_);};
 $('atkb').addEventListener('pointerdown',e=>{e.preventDefault();attack();});
+function setMap(on){document.body.classList.toggle('mapon',on);$('mapb').setAttribute('aria-pressed',on?'true':'false');$('mapb').setAttribute('aria-label',on?'隱藏地圖':'顯示地圖');try{localStorage.setItem('jl_map',on?'1':'0');}catch(e){}}
+$('mapb').addEventListener('click',e=>{e.stopPropagation();AU.play('select');setMap(!document.body.classList.contains('mapon'));});
+try{if(localStorage.getItem('jl_map')==='1')setMap(true);}catch(e){}
 let pd=null;
 cv.addEventListener('pointerdown',e=>{if(!S.started)return;if(panelOpen)closePanel();pd={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId};cv.setPointerCapture(e.pointerId);});
 cv.addEventListener('pointermove',e=>{if(!pd||e.pointerId!==pd.id)return;const dx=e.clientX-pd.x,dy=e.clientY-pd.y;if(!joy&&Math.hypot(dx,dy)>14)joy={on:true,sx:pd.x,sy:pd.y,dx:0,dy:0};if(joy){const l=Math.hypot(dx,dy),k=l>46?46/l:1;joy.dx=dx*k;joy.dy=dy*k;}});
