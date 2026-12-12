@@ -408,7 +408,7 @@ svg[data-p="3"] .blush,svg[data-p="4"] .blush{display:none}
       <h2>謝謝你陪我走完這趟遠征！</h2>
       <div class="end-talk"><span class="cc-name">Jimmy</span><p id="endText"></p></div>
       <div class="end-stats"><div><b id="eFound">11 / 11</b><span>已探索</span></div><div><b id="eAtk">⚔ 23</b><span>攻擊力</span></div><div><b id="eKill">3 / 3</b><span>巨人擊倒</span></div></div>
-      <div class="end-btns"><a class="btn main" href="mailto:jimmy1992419@gmail.com?subject=%E4%BE%86%E8%87%AA%E9%81%A0%E5%BE%81%E7%B4%80%E9%8C%84%E7%9A%84%E8%81%AF%E7%B5%A1">寄信給我</a><a class="btn" href="Jimmy_Lin_Resume.pdf" download>下載履歷 PDF</a><button class="btn" id="endClose">繼續逛逛</button></div>
+      <div class="end-btns"><a class="btn main" href="mailto:jimmy1992419@gmail.com?subject=%E4%BE%86%E8%87%AA%E9%81%A0%E5%BE%81%E7%B4%80%E9%8C%84%E7%9A%84%E8%81%AF%E7%B5%A1">寄信給我</a><a class="btn" href="Jimmy_Lin_Resume.pdf" download>下載履歷 PDF</a><button class="btn" id="endClose">繼續逛逛</button><button class="btn" id="endRestart">↻ 重新開始</button></div>
     </div>
   </div>
 </section>
@@ -919,6 +919,7 @@ function toast(m){const t=$('toast');t.textContent=m;t.style.opacity=1;clearTime
 
 /* ---------- list ---------- */
 const LOG=[
+ ['v2.9','2026-12-12',['擊倒所有巨人後，可從遠征名錄或完成畫面重新開始遠征']],
  ['v2.8','2026-12-12',['手機版新增地圖按鈕：可邊看小地圖邊移動、斬殺巨人']],
  ['v2.7','2026-12-12',['手機上的地點視窗可以往下滑動關閉']],
  ['v2.6','2026-12-12',['地點面板可用 ◀ ▶ 直接切換地點（電腦也可用鍵盤 ← →）','修正面板關閉按鈕跑版','遠征名錄加入版本資訊與更新紀錄']],
@@ -937,9 +938,10 @@ $('logList').innerHTML=LOG.map(l=>`<div class="log-item"><b>${l[0]}</b><time>${l
 $('logClose').onclick=()=>{$('log').hidden=true;AU.play('close');};
 $('log').addEventListener('click',e=>{if(e.target.id==='log')$('log').hidden=true;});
 window.__st='list';
-function openList(){AU.play('select');$('lGrid').innerHTML=['out','in'].map(z=>`<p class="zone">${z==='in'?'牆內・灰石城（核心能力與作品）':'牆外・荒野（我的經歷）'}</p><div class="grid">${PL.filter(p=>p.zone===z).map(p=>`<button class="card${S.found.has(p.id)?' done':''}" data-go="${p.id}"><span class="p">${p.name}</span><b>${p.topic}</b><span class="s">${p.sum}</span></button>`).join('')}</div>`).join('')+`<p class="zone">⚔ 目前攻擊力 ${ATK()}（營地 +1、核心能力 +3）・巨人擊倒 ${kills} / ${GI.length}${kills>=GI.length?'　<button class="btn" id="lEnd">查看遠征成績</button>':''}</p><div class="ver"><span>版本 ${VER}・最後更新 ${LOG[0][1]}</span><button class="btn" id="lLog">更新紀錄</button></div>`;$('list').hidden=false;}
+function openList(){AU.play('select');$('lGrid').innerHTML=['out','in'].map(z=>`<p class="zone">${z==='in'?'牆內・灰石城（核心能力與作品）':'牆外・荒野（我的經歷）'}</p><div class="grid">${PL.filter(p=>p.zone===z).map(p=>`<button class="card${S.found.has(p.id)?' done':''}" data-go="${p.id}"><span class="p">${p.name}</span><b>${p.topic}</b><span class="s">${p.sum}</span></button>`).join('')}</div>`).join('')+`<p class="zone">⚔ 目前攻擊力 ${ATK()}（營地 +1、核心能力 +3）・巨人擊倒 ${kills} / ${GI.length}${kills>=GI.length?'　<button class="btn" id="lEnd">查看遠征成績</button> <button class="btn" id="lRestart">↻ 重新開始遠征</button>':''}</p><div class="ver"><span>版本 ${VER}・最後更新 ${LOG[0][1]}</span><button class="btn" id="lLog">更新紀錄</button></div>`;$('list').hidden=false;}
 $('btnList').onclick=openList;$('lClose').onclick=()=>$('list').hidden=true;
-$('lGrid').addEventListener('click',e=>{if(e.target.closest('#lLog')){AU.play('open');$('log').hidden=false;$('log').querySelector('.log-box').scrollTop=0;return;}if(e.target.closest('#lEnd')){$('list').hidden=true;showEnd();return;}const b=e.target.closest('[data-go]');if(b){$('list').hidden=true;start();goTo(b.dataset.go);}});
+function restartGame(){AU.play('select');setTimeout(()=>location.reload(),180);}
+$('lGrid').addEventListener('click',e=>{if(e.target.closest('#lRestart')){restartGame();return;}if(e.target.closest('#lLog')){AU.play('open');$('log').hidden=false;$('log').querySelector('.log-box').scrollTop=0;return;}if(e.target.closest('#lEnd')){$('list').hidden=true;showEnd();return;}const b=e.target.closest('[data-go]');if(b){$('list').hidden=true;start();goTo(b.dataset.go);}});
 
 /* ---------- input ---------- */window.__st='input';
 addEventListener('keydown',e=>{if(!$('log').hidden){if(e.code==='Escape')$('log').hidden=true;return;}
@@ -1019,6 +1021,7 @@ function showEnd(){
  const el=$('endText');let i=0;el.textContent='';clearInterval(endTimer);
  endTimer=setInterval(()=>{i++;el.textContent=END_T.slice(0,i);if(i%2)AU.play('blip');if(i>=END_T.length)clearInterval(endTimer);},30);
 }
+$('endRestart').onclick=()=>restartGame();
 $('endClose').onclick=()=>{clearInterval(endTimer);$('end').hidden=true;panelOpen=false;near_=undefined;AU.play('close');};
 /* ---------- start / persistence ---------- */window.__st='start / persistence';
 function snap(){return{x:S.x,y:S.y,found:[...S.found],started:S.started};}
