@@ -102,7 +102,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:640px){
  #panel{top:auto;height:80%;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0;padding-left:20px;padding-right:20px}
  #panel h2{font-size:26px}
- .phead{padding-top:12px;gap:6px}.pnav,#panel .x{width:36px;height:36px}
+ .phead{padding-top:18px;gap:6px}.pnav,#panel .x{width:36px;height:36px}
+ .phead::before{content:'';position:absolute;top:6px;left:50%;width:42px;height:5px;border-radius:3px;background:#cbbd9f;transform:translateX(-50%)}
+ #panel{overscroll-behavior:contain}
  #mini,.hint{display:none}
  .who>span{display:none}
  .count{font-size:13px}
@@ -892,6 +894,15 @@ function closePanel(){if(panelOpen)AU.play('close');panelOpen=false;$('panel').h
 let curP=null;
 function navPanel(d){if(!curP)return;const i=PL.indexOf(curP);goTo(PL[(i+d+PL.length)%PL.length].id);}
 $('pPrev').onclick=()=>navPanel(-1);$('pNext').onclick=()=>navPanel(1);
+(()=>{const pn=$('panel'),mq=matchMedia('(max-width:640px)');let y0=0,x0=0,t0=0,dy=0,drag=false,lock=false,fromHead=false;
+ pn.addEventListener('touchstart',e=>{if(!mq.matches||e.touches.length>1)return;const t=e.touches[0];y0=t.clientY;x0=t.clientX;t0=Date.now();dy=0;drag=false;lock=false;fromHead=!!e.target.closest('.phead');},{passive:true});
+ pn.addEventListener('touchmove',e=>{if(!mq.matches||lock)return;const t=e.touches[0],d=t.clientY-y0,dx=t.clientX-x0;
+  if(!drag){if(Math.abs(dx)>Math.abs(d)&&Math.abs(dx)>8){lock=true;return;}if(d>8&&(fromHead||pn.scrollTop<=0)){drag=true;y0=t.clientY;pn.style.transition='none';}else return;}
+  dy=Math.max(0,t.clientY-y0);pn.style.transform=`translateY(${dy}px)`;e.preventDefault();},{passive:false});
+ const end=()=>{if(!drag)return;drag=false;const v=dy/Math.max(1,Date.now()-t0);pn.style.transition='transform .22s ease';
+  if(dy>110||v>.6){pn.style.transform='translateY(100%)';setTimeout(()=>{closePanel();pn.style.transition='none';pn.style.transform='';},220);}
+  else{pn.style.transform='';}};
+ pn.addEventListener('touchend',end);pn.addEventListener('touchcancel',end);})();
 function goTo(id){const p=PL.find(q=>q.id===id);S.x=p.x;S.y=Math.min(1500,p.y+14);S.dir='u';target=null;openPanel(p);}
 $('pClose').onclick=closePanel;
 $('pBody').addEventListener('click',e=>{const im=e.target.closest('.gal img');if(im){$('lb').querySelector('img').src=im.src;$('lb').hidden=false;return;}const b=e.target.closest('[data-go]');if(b){closePanel();goTo(b.dataset.go);}});
@@ -900,6 +911,7 @@ function toast(m){const t=$('toast');t.textContent=m;t.style.opacity=1;clearTime
 
 /* ---------- list ---------- */
 const LOG=[
+ ['v2.7','2026-12-12',['手機上的地點視窗可以往下滑動關閉']],
  ['v2.6','2026-12-12',['地點面板可用 ◀ ▶ 直接切換地點（電腦也可用鍵盤 ← →）','修正面板關閉按鈕跑版','遠征名錄加入版本資訊與更新紀錄']],
  ['v2.5','2026-12-11',['角色建立資料卡精簡，固定從頂端顯示、不需捲動']],
  ['v2.4','2026-12-11',['原創 Game Boy 晶片風背景音樂與音效，可隨時靜音','新增遠征完成畫面，可寄信或下載履歷']],
