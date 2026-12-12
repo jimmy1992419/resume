@@ -702,6 +702,8 @@ const corePL=PL.filter(p=>p.zone==='in'&&p.id!=='pigeon');
 function ATK(){let a=1;PL.forEach(p=>{if(!S.found.has(p.id))return;if(p.zone==='out')a+=1;else if(p.id!=='pigeon')a+=3;});return a;}
 function refreshAtk(bump){const el=$('atk');if(!el)return;el.textContent=ATK();if(bump){const c=el.parentNode;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');}}
 function nearGiant(r){let best=null,bd=r||115;GI.forEach(g=>{if(g.st==='fall'||g.st==='dead')return;const d=Math.hypot(S.x-g.x,(S.y-g.y)*1.3);if(d<bd){bd=d;best=g;}});return best;}
+const DASH_N=3;let dashNotified=false;
+function dashOK(){return S.found.size>=DASH_N;}
 function hitGiant(g,big){
  if(Math.abs(g.x-S.x)>4)S.dir=g.x<S.x?'l':'r';
  const dmg=ATK();g.hp-=dmg;AU.play('hit');g.flash=big?.18:.12;g.shown=3;if(big)shake=Math.max(shake,.16);
@@ -711,7 +713,7 @@ function hitGiant(g,big){
 }
 function attack(){
  if(!S.started||panelOpen||S.atkCd>0||S.fly)return;
- const close=nearGiant(145),far=close?null:nearGiant(360);
+ const close=nearGiant(145),far=close||!dashOK()?null:nearGiant(360);
  if(far){const side=far.x>=S.x?1:-1;S.fly={g:far,t:0,x0:S.x,y0:S.y,side,hit:0,clank:0};S.dir=side>0?'r':'l';S.atkCd=.8;target=null;autoOpen=null;S.trail=[];AU.play('hook');return;}
  S.atkCd=.34;S.slash=.2;S.big=0;AU.play('slash');
  if(close)hitGiant(close,false);
@@ -787,7 +789,7 @@ function drawFx(c,k){
  if(S.slash>0){const dur=S.big?.28:.2,p=1-S.slash/dur,side=S.dir==='l'?-1:1,R=S.big?58:34;c.save();c.translate(S.x+side*16,S.y-26-(S.air||0));c.scale(side,1);c.strokeStyle=`rgba(255,244,214,${1-p})`;c.lineWidth=S.big?10:6;c.lineCap='round';c.beginPath();c.arc(0,0,R,-1.6+p*.6,.6+p*.9);c.stroke();c.strokeStyle=`rgba(224,112,42,${(1-p)*.8})`;c.lineWidth=S.big?4:2.5;c.beginPath();c.arc(0,0,R+7,-1.4+p*.6,.5+p*.9);c.stroke();c.restore();}
  c.textAlign='center';c.textBaseline='middle';
  FL.forEach(f=>{const a=1-f.t;c.globalAlpha=Math.max(0,a);c.font=`900 ${(f.big?26:20)*k}px "Noto Sans TC",system-ui`;c.lineWidth=4*k;c.strokeStyle='rgba(255,255,255,.9)';const y=f.y-f.t*40;c.strokeText(f.txt,f.x,y);c.fillStyle=f.hurt?'#5a4a3a':(f.big?'#c83c2c':'#e0702a');c.fillText(f.txt,f.x,y);c.globalAlpha=1;});
- if(S.started&&!panelOpen){const g=nearGiant(360);if(g&&!touch&&!S.fly){c.font=`700 ${13*k}px "Noto Sans TC",sans-serif`;const t=nearGiant(145)?'空白鍵／J 斬擊':'空白鍵／J 鉤索突進',tw=c.measureText(t).width+20*k;c.fillStyle='rgba(255,250,240,.95)';rr(c,S.x-tw/2,S.y-92,tw,24*k,6);c.fill();c.fillStyle='#8a3a1e';c.fillText(t,S.x,S.y-92+12*k);}}
+ if(S.started&&!panelOpen){const g=nearGiant(dashOK()?360:160);if(g&&!touch&&!S.fly){c.font=`700 ${13*k}px "Noto Sans TC",sans-serif`;const t=nearGiant(145)?'空白鍵／J 斬擊':'空白鍵／J 鉤索突進',tw=c.measureText(t).width+20*k;c.fillStyle='rgba(255,250,240,.95)';rr(c,S.x-tw/2,S.y-92,tw,24*k,6);c.fill();c.fillStyle='#8a3a1e';c.fillText(t,S.x,S.y-92+12*k);}}
 }
 /* ---------- drawing ---------- */window.__st='drawing';
 function drawPlayer(g){
@@ -879,7 +881,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;T=(now-t0)/1
 function update(dt){
  AU.setScene(!S.started?'title':(nearGiant(380)?'battle':(S.y<560?'field':'town')));
  updGiants(dt);
- $('atkb').hidden=!(touch&&S.started&&!panelOpen&& nearGiant(360));
+ $('atkb').hidden=!(touch&&S.started&&!panelOpen&& nearGiant(dashOK()?360:150));
  $('mapb').hidden=!S.started||panelOpen;
  let vx=0,vy=0;
  if(!panelOpen&&S.started&&!S.fly){
@@ -904,7 +906,7 @@ const order=PL.map(p=>p.id);
 function radar(){const n=RADAR.length,c=170,r=104;const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[c+Math.cos(a)*r*v/10,c+Math.sin(a)*r*v/10];};let s=`<svg class="radar" viewBox="0 0 340 340" role="img" aria-label="核心能力雷達圖">`;[2.5,5,7.5,10].forEach(v=>{s+=`<polygon points="${RADAR.map((_,i)=>pt(i,v).join(',')).join(' ')}" fill="none" stroke="#d8ccb2"/>`;});RADAR.forEach((_,i)=>{const p=pt(i,10);s+=`<line x1="${c}" y1="${c}" x2="${p[0]}" y2="${p[1]}" stroke="#d8ccb2"/>`;});s+=`<polygon points="${RADAR.map((d,i)=>pt(i,d[1]).join(',')).join(' ')}" fill="#e0702a33" stroke="#e0702a" stroke-width="2.5"/>`;RADAR.forEach((d,i)=>{const p=pt(i,12.4),q=pt(i,d[1]);s+=`<circle cx="${q[0]}" cy="${q[1]}" r="3.5" fill="#e0702a"/><text x="${p[0]}" y="${p[1]-6}" text-anchor="middle" font-size="13" fill="#2a2520">${d[0]}</text><text x="${p[0]}" y="${p[1]+10}" text-anchor="middle" font-size="13" font-weight="700" fill="#8a6420">${d[1]}</text>`;});return s+'</svg>';}
 function openPanel(p){
  panelOpen=true;target=null;$('prompt').hidden=true;$('act').hidden=true;
- const isNew=!S.found.has(p.id);S.found.add(p.id);$('cnt').textContent=S.found.size;refreshAtk(isNew&&p.id!=='pigeon');AU.play('open');if(isNew){setTimeout(()=>AU.play('item'),160);if(p.id!=='pigeon')setTimeout(()=>AU.play('level'),520);}
+ const isNew=!S.found.has(p.id);S.found.add(p.id);$('cnt').textContent=S.found.size;refreshAtk(isNew&&p.id!=='pigeon');AU.play('open');if(isNew){setTimeout(()=>AU.play('item'),160);if(p.id!=='pigeon')setTimeout(()=>AU.play('level'),520);if(!dashNotified&&dashOK()){dashNotified=true;setTimeout(()=>{AU.play('slay');toast('🔓 解鎖新技能：鉤索突進斬！在巨人附近按斬擊，就能射出鉤索飛撲過去斬擊。',6000);},900);}}
  curP=p;$('pPlace').textContent=`${p.zone==='in'?'灰石城・核心能力':'牆外荒野・經歷'}・${p.name}`;$('pPos').textContent=`${PL.indexOf(p)+1} / ${PL.length}`;
  let h=`<h2>${p.topic}</h2><p class="period">${p.period}</p>`;
  if(p.imgs)h+=`<div class="gal${p.imgs.length===1?' one':''}">${p.imgs.map(m=>`<figure><img src="${m[0]}" alt="${m[1]}" loading="lazy"><figcaption>${m[1]}</figcaption></figure>`).join('')}</div>`;
@@ -938,10 +940,11 @@ function goTo(id){const p=PL.find(q=>q.id===id);S.x=p.x;S.y=Math.min(1500,p.y+14
 $('pClose').onclick=closePanel;
 $('pBody').addEventListener('click',e=>{const im=e.target.closest('.gal img');if(im){$('lb').querySelector('img').src=im.src;$('lb').hidden=false;return;}const b=e.target.closest('[data-go]');if(b){closePanel();goTo(b.dataset.go);}});
 $('lb').onclick=()=>{$('lb').hidden=true;};
-function toast(m){const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.opacity=0,2600);}
+function toast(m,ms){const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.opacity=0,ms||2600);}
 
 /* ---------- list ---------- */
 const LOG=[
+ ['v3.1','2026-12-13',['鉤索突進斬改為探索 3 個地點後解鎖，解鎖時跳出通知']],
  ['v3.0','2026-12-12',['新增鉤索突進斬：在一定距離內射出鉤索飛向巨人並在空中斬擊']],
  ['v2.9','2026-12-12',['擊倒所有巨人後，可從遠征名錄或完成畫面重新開始遠征']],
  ['v2.8','2026-12-12',['手機版新增地圖按鈕：可邊看小地圖邊移動、斬殺巨人']],
@@ -962,7 +965,7 @@ $('logList').innerHTML=LOG.map(l=>`<div class="log-item"><b>${l[0]}</b><time>${l
 $('logClose').onclick=()=>{$('log').hidden=true;AU.play('close');};
 $('log').addEventListener('click',e=>{if(e.target.id==='log')$('log').hidden=true;});
 window.__st='list';
-function openList(){AU.play('select');$('lGrid').innerHTML=['out','in'].map(z=>`<p class="zone">${z==='in'?'牆內・灰石城（核心能力與作品）':'牆外・荒野（我的經歷）'}</p><div class="grid">${PL.filter(p=>p.zone===z).map(p=>`<button class="card${S.found.has(p.id)?' done':''}" data-go="${p.id}"><span class="p">${p.name}</span><b>${p.topic}</b><span class="s">${p.sum}</span></button>`).join('')}</div>`).join('')+`<p class="zone">⚔ 目前攻擊力 ${ATK()}（營地 +1、核心能力 +3）・巨人擊倒 ${kills} / ${GI.length}${kills>=GI.length?'　<button class="btn" id="lEnd">查看遠征成績</button> <button class="btn" id="lRestart">↻ 重新開始遠征</button>':''}</p><div class="ver"><span>版本 ${VER}・最後更新 ${LOG[0][1]}</span><button class="btn" id="lLog">更新紀錄</button></div>`;$('list').hidden=false;}
+function openList(){AU.play('select');$('lGrid').innerHTML=['out','in'].map(z=>`<p class="zone">${z==='in'?'牆內・灰石城（核心能力與作品）':'牆外・荒野（我的經歷）'}</p><div class="grid">${PL.filter(p=>p.zone===z).map(p=>`<button class="card${S.found.has(p.id)?' done':''}" data-go="${p.id}"><span class="p">${p.name}</span><b>${p.topic}</b><span class="s">${p.sum}</span></button>`).join('')}</div>`).join('')+`<p class="zone">⚔ 目前攻擊力 ${ATK()}（營地 +1、核心能力 +3）・巨人擊倒 ${kills} / ${GI.length}・鉤索突進斬 ${dashOK()?'已解鎖':`探索 ${DASH_N} 個地點後解鎖（${S.found.size} / ${DASH_N}）`}${kills>=GI.length?'　<button class="btn" id="lEnd">查看遠征成績</button> <button class="btn" id="lRestart">↻ 重新開始遠征</button>':''}</p><div class="ver"><span>版本 ${VER}・最後更新 ${LOG[0][1]}</span><button class="btn" id="lLog">更新紀錄</button></div>`;$('list').hidden=false;}
 $('btnList').onclick=openList;$('lClose').onclick=()=>$('list').hidden=true;
 function restartGame(){AU.play('select');setTimeout(()=>location.reload(),180);}
 $('lGrid').addEventListener('click',e=>{if(e.target.closest('#lRestart')){restartGame();return;}if(e.target.closest('#lLog')){AU.play('open');$('log').hidden=false;$('log').querySelector('.log-box').scrollTop=0;return;}if(e.target.closest('#lEnd')){$('list').hidden=true;showEnd();return;}const b=e.target.closest('[data-go]');if(b){$('list').hidden=true;start();goTo(b.dataset.go);}});
@@ -975,7 +978,7 @@ addEventListener('keydown',e=>{if(!$('log').hidden){if(e.code==='Escape')$('log'
  if(!S.started){if((e.code==='Enter'||e.code==='Space')&&!$('go').disabled){e.preventDefault();openCC();}return;}
  if(e.code==='Escape'){if(!$('list').hidden)$('list').hidden=true;else if(panelOpen)closePanel();return;}
  if(e.code==='KeyM'){$('list').hidden?openList():($('list').hidden=true);return;}
- if(e.code==='KeyJ'||(e.code==='Space'&&!panelOpen&&nearGiant(360))){e.preventDefault();attack();return;}
+ if(e.code==='KeyJ'||(e.code==='Space'&&!panelOpen&&nearGiant(dashOK()?360:145))){e.preventDefault();attack();return;}
  if(['KeyE','Enter','Space'].includes(e.code)){if(panelOpen&&e.code!=='Space'){closePanel();return;}if(!panelOpen&&near_&&$('list').hidden){e.preventDefault();openPanel(near_);}return;}
  if(panelOpen&&$('end').hidden&&(e.code==='ArrowLeft'||e.code==='ArrowRight')){e.preventDefault();navPanel(e.code==='ArrowLeft'?-1:1);return;}
  if(e.code.startsWith('Arrow'))e.preventDefault();keys[e.code]=true;});
