@@ -97,7 +97,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tt .r{font-size:clamp(16px,2.2vw,20px);margin:0 0 6px;font-weight:700;color:#1f2a33;word-break:keep-all}
 .tt .d{color:#2f3a42;margin:0 0 22px;font-size:16px}
 .tt .b{display:flex;gap:10px;flex-wrap:wrap}
-.tt .c{margin-top:14px;font-size:13px;color:#33414a}
+@media(max-width:380px){.tt .r{font-size:13.5px!important;letter-spacing:-.01em}}
+.tt .r i{font-style:normal;font-size:.62em;color:#b4582a;vertical-align:.18em;margin:0 .15em}
+.tt .c{margin-top:16px;display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:15px;line-height:1.5;color:#1f2a33;background:#fffaf0eb;border:2px solid #b8975a;border-radius:12px;padding:10px 16px;box-shadow:0 3px 14px #0002}
+.tt .c b{color:#fff;background:#2f7f7a;border-radius:6px;padding:2px 9px;font-size:13.5px}
+.tt .c kbd{font:700 13px/1 system-ui,sans-serif;background:#fff;border:1px solid #b8975a;border-bottom-width:3px;border-radius:5px;padding:3px 6px;margin:0 1px;color:#5a3f10}
 #toast{position:fixed;top:calc(76px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:#fffaf0;box-shadow:0 2px 12px #0002;border:1px solid var(--brass);color:var(--ink);padding:10px 18px;border-radius:10px;font-size:15px;max-width:calc(100vw - 32px);text-align:center;transition:opacity .4s;opacity:0;pointer-events:none}
 @media(max-width:640px){
  #panel{top:auto;height:80%;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0;padding-left:20px;padding-right:20px}
@@ -137,7 +141,8 @@ button{font:inherit;color:inherit;cursor:pointer}
  #act{width:72px;height:72px;font-size:16px}
  .tt{padding-top:calc(5vh + env(safe-area-inset-top,0px));padding-bottom:28px}
  .tt .r{font-size:15px}
- .tt .d,.tt .c{text-shadow:0 0 8px #d6ebf5,0 0 2px #d6ebf5}
+ .tt .d{text-shadow:0 0 8px #d6ebf5,0 0 2px #d6ebf5}
+ .tt .c{font-size:14px;padding:9px 12px}
  #toast{top:calc(72px + env(safe-area-inset-top,0px));font-size:14px;padding:8px 14px}
  #panel .x{width:40px;height:40px}
  .card{padding:12px 14px}
@@ -309,11 +314,11 @@ svg[data-p="3"] .blush,svg[data-p="4"] .blush{display:none}
   </svg>
   <div class="tt">
     <p class="k"><svg viewBox="0 0 40 44"><use href="#crest"/></svg>提燈斥候團・遠征紀錄</p>
-    <h1>林志倫<br>Jimmy Lin</h1>
-    <p class="r">品牌整合企劃 PM｜品牌體驗・商業合作・數位服務</p>
-    <p class="d">先在牆外走過我的經歷，再進入灰石城，認識我的核心能力與作品。</p>
+    <h1>林志倫</h1>
+    <p class="r">品牌整合企劃 PM｜品牌行銷 <i>●</i> 活動企劃 <i>●</i> AI 協作</p>
+    <p class="d">嘿！我做了一個網站來讓你了解我的經歷與能力，順著探索看看吧！</p>
     <div class="b"><button class="btn main" id="go" disabled>地圖載入中…</button><button class="btn" id="skip" disabled>直接看全部經歷</button><button class="btn snd">🔊</button></div>
-    <p class="c">電腦：WASD／方向鍵移動，E 查看。手機：拖曳移動，或點地圖上的地點。</p>
+    <p class="c"><b>操作方式</b><span>電腦：<kbd>WASD</kbd>／<kbd>方向鍵</kbd> 移動，<kbd>E</kbd> 查看，<kbd>J</kbd> 斬擊</span><span>手機：拖曳畫面移動，或直接點地圖上的地點</span></p>
   </div>
 </section>
 <section id="cc" hidden aria-label="角色建立">
@@ -806,7 +811,7 @@ function resize(){DPR=Math.min(2,window.devicePixelRatio||1);VW=innerWidth;VH=in
 addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,250));resize();
 const touch=matchMedia('(pointer:coarse)').matches||('ontouchstart' in window);
 if(touch)$('hint').textContent='拖曳畫面移動，或點建築自動走過去；靠近後點「查看」';
-if(touch){const c=document.querySelector('.tt .c');if(c)c.textContent='手機操作：拖曳畫面移動，或直接點地圖上的地點。';}
+if(touch){const c=document.querySelector('.tt .c');if(c)c.innerHTML='<b>操作方式</b><span>拖曳畫面移動，或直接點地圖上的地點；靠近巨人點「斬擊」</span>';}
 let hintT=0;
 
 /* ---------- audio (original chiptune, synthesized) ---------- */
@@ -1214,6 +1219,7 @@ function toast(m,ms){const t=$('toast');t.textContent=m;t.style.opacity=1;clearT
 
 /* ---------- list ---------- */
 const LOG=[
+ ['v4.1','2026-12-14',['進入頁改版：精簡標題、更新職能標語與開場文字，操作說明改為醒目的提示卡','角色建立四頁的對話改寫為新的自我介紹']],
  ['v4.0','2026-12-14',['地圖新增 3D 立體視角（預設）：建築、城牆、營地、巨人都有立體深度與光影','可用畫面上的「視角」按鈕或 V 鍵切換回經典 2D 視角','3D 視角中角色走到高建築後方時，建築會自動半透明']],
  ['v3.1','2026-12-13',['鉤索突進斬改為探索 3 個地點後解鎖，解鎖時跳出通知']],
  ['v3.0','2026-12-12',['新增鉤索突進斬：在一定距離內射出鉤索飛向巨人並在空中斬擊']],
@@ -1276,10 +1282,10 @@ function tap(px,py){const [cx,cy]=camera();const ix=cx+px/Z,iy=cy+py/Z,w=unP(ix,
 
 /* ---------- character creation ---------- */
 const CC=[
- {t:'你好，我是林志倫，大家都叫我 Jimmy。歡迎來到我的遠征紀錄！'},
- {t:'我做了 10 年的整合企劃，從實體活動、數位媒體，一路做到科技展會。'},
- {t:'我擅長把品牌、使用者和合作夥伴串在一起，再用 AI 加速，把想法真正做出來。'},
- {t:'我的下一站，是回到品牌端做整合型的專案。準備好了嗎？我們先從牆外的經歷開始吧！'}
+ {t:'你好！我是林志倫，大家都叫我 Jimmy。我希望你能夠透過這個網站對我進行初步的認識！這個網站都是我與 AI 協作生成的，我也會將我的設計理念在後面進一步說明！'},
+ {t:'我做了 10 年的整合企劃，從品牌到媒體再到產業公會，期間我接觸了社群經營、線下活動策展、數位廣告投放、網紅行銷、公部門標案，再到招商與異業結合的經歷，一路成長茁壯！'},
+ {t:'我擅長拆解與重組，將創意與想法透過流程規劃變成可執行的策略與活動。更重要的是，我是一個持續學習的人，就像我致敬的這個《進擊的巨人》風格企劃，像調查兵團一樣不斷探索未知的世界，持續累積技能。'},
+ {t:'接下來，你將開始探索我的過去，思考未來是否能加入您的團隊！加入這場冒險吧！'}
 ];
 let ccStep=0,ccOpen=false,ccTimer=null,ccTyping=false;
 function ccCard(step){
@@ -1302,7 +1308,7 @@ function ccShow(){
  const txt=CC[ccStep].t,el=$('ccText');clearInterval(ccTimer);
  if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=txt;ccTyping=false;return;}
  let i=0;el.textContent='';ccTyping=true;
- ccTimer=setInterval(()=>{i++;el.textContent=txt.slice(0,i);if(i%2)AU.play('blip');if(i>=txt.length){clearInterval(ccTimer);ccTyping=false;}},32);
+ ccTimer=setInterval(()=>{i++;el.textContent=txt.slice(0,i);if(i%2)AU.play('blip');if(i>=txt.length){clearInterval(ccTimer);ccTyping=false;}},txt.length>60?22:32);
 }
 function openCC(){if(ccOpen||S.started)return;ccOpen=true;$('title').hidden=true;$('cc').hidden=false;ccStep=0;ccShow();}
 function ccNext(){
