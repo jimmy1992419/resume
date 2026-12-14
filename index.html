@@ -199,7 +199,9 @@ svg[data-p="3"] .blush,svg[data-p="4"] .blush{display:none}
 .cc-bar b{color:#8a6420;text-align:right}
 .cc-talk{position:relative;max-width:1100px;width:100%;margin:0 auto;background:#fffaf0f5;border:2px solid #b8975a;border-radius:12px;box-shadow:0 0 0 4px #fffaf0,0 0 0 6px #d8c49a;padding:18px 22px 14px;cursor:pointer}
 .cc-name{position:absolute;top:-16px;left:18px;background:#2f7f7a;color:#fff;font-weight:700;font-size:14px;padding:3px 14px;border-radius:6px}
-#ccText{margin:4px 0 10px;font-size:18px;line-height:1.7;min-height:3.4em;color:#2a2520}
+#ccText{margin:4px 0 10px;font-size:18px;line-height:1.7;min-height:3.4em;color:#2a2520;display:grid}
+#ccText>span{grid-area:1/1}.cc-ghost{visibility:hidden}
+.cc-card{box-sizing:border-box}
 .cc-act{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .cc-dots{display:flex;gap:6px}.cc-dots i{width:9px;height:9px;border-radius:50%;background:#e2d5b8}.cc-dots i.on{background:#c4561a}
 @media(max-width:760px),(max-aspect-ratio:4/5){
@@ -224,6 +226,7 @@ svg[data-p="3"] .blush,svg[data-p="4"] .blush{display:none}
 }
 @media(max-width:760px),(max-aspect-ratio:4/5),(max-height:700px){.cc-card>div:not(.cc-id):not(.cc-new){display:none}.cc-id h3{display:none}.cc-card{overflow:hidden}}
 @media(max-width:400px){.cc-long{display:none}}
+@media(max-height:720px) and (orientation:portrait){#ccText{font-size:14.5px;line-height:1.6;margin:2px 0 6px}.cc-talk{padding:14px 14px 10px}.cc-act .btn{min-height:40px;padding:6px 14px}#cc{gap:6px}}
 .cc-tag,.cc-step{white-space:nowrap}
 @media(max-height:500px) and (orientation:landscape){.cc-card{padding:8px 12px}.cc-card h3{margin:4px 0 2px;font-size:11px}.cc-id b{font-size:15px}.cc-id span{display:none}.cc-lv b{font-size:18px}.cc-lv{margin:0}.cc-chips{font-size:11px;gap:4px}.cc-chips span{padding:0 7px}.cc-bars{grid-template-columns:1fr 1fr 1fr;column-gap:8px}.cc-bar{grid-template-columns:5.4em 1fr 1.5em;font-size:10.5px;margin:0;gap:3px}.cc-bar div{height:6px}.cc-row{font-size:12px;padding:2px 0}}
 @media(prefers-reduced-motion:reduce){.cc-hero svg.pop,.cc-new{animation:none}.cc-bar div i{transition:none}}
@@ -1219,6 +1222,7 @@ function toast(m,ms){const t=$('toast');t.textContent=m;t.style.opacity=1;clearT
 
 /* ---------- list ---------- */
 const LOG=[
+ ['v4.2','2026-12-14',['角色建立畫面固定版面：對話框與角色資料卡高度不再隨文字展開而變動，角色大小保持一致']],
  ['v4.1','2026-12-14',['進入頁改版：精簡標題、更新職能標語與開場文字，操作說明改為醒目的提示卡','角色建立四頁的對話改寫為新的自我介紹']],
  ['v4.0','2026-12-14',['地圖新增 3D 立體視角（預設）：建築、城牆、營地、巨人都有立體深度與光影','可用畫面上的「視角」按鈕或 V 鍵切換回經典 2D 視角','3D 視角中角色走到高建築後方時，建築會自動半透明']],
  ['v3.1','2026-12-13',['鉤索突進斬改為探索 3 個地點後解鎖，解鎖時跳出通知']],
@@ -1305,14 +1309,22 @@ function ccShow(){
  if(ccStep===2){requestAnimationFrame(()=>requestAnimationFrame(()=>bars.forEach(b=>b.style.width=b.dataset.w+'%')));}else bars.forEach(b=>{b.style.transition='none';b.style.width=b.dataset.w+'%';});
  card.scrollTop=0;
  $('ccNext').textContent=ccStep===CC.length-1?'開始遠征 ▶':'下一頁 ▶';
- const txt=CC[ccStep].t,el=$('ccText');clearInterval(ccTimer);
+ ccFit();const txt=CC[ccStep].t,el=$('ccTyped');clearInterval(ccTimer);
  if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=txt;ccTyping=false;return;}
  let i=0;el.textContent='';ccTyping=true;
  ccTimer=setInterval(()=>{i++;el.textContent=txt.slice(0,i);if(i%2)AU.play('blip');if(i>=txt.length){clearInterval(ccTimer);ccTyping=false;}},txt.length>60?22:32);
 }
+/* keep the layout still: the dialogue reserves room for its longest line (ghost copies), and when the card stacks under the character it keeps the height of its tallest page */
+$('ccText').innerHTML=CC.map(c=>'<span class="cc-ghost" aria-hidden="true">'+c.t+'</span>').join('')+'<span id="ccTyped"></span>';
+const CC_STACK=matchMedia('(max-width:760px),(max-aspect-ratio:4/5)');
+function ccFit(){const card=$('ccCard');card.style.minHeight='';if(!CC_STACK.matches||$('cc').hidden)return;
+ const t=card.cloneNode(false);t.removeAttribute('id');t.style.cssText='position:absolute;visibility:hidden;left:0;top:0;min-height:0;max-height:none;width:'+card.offsetWidth+'px';card.parentNode.appendChild(t);
+ let mx=0;for(let i=0;i<CC.length;i++){t.innerHTML=ccCard(i);mx=Math.max(mx,t.offsetHeight);}
+ t.remove();card.style.minHeight=mx+'px';}
+addEventListener('resize',()=>{if(ccOpen)ccFit();});
 function openCC(){if(ccOpen||S.started)return;ccOpen=true;$('title').hidden=true;$('cc').hidden=false;ccStep=0;ccShow();}
 function ccNext(){
- if(ccTyping){clearInterval(ccTimer);ccTyping=false;$('ccText').textContent=CC[ccStep].t;return;}
+ if(ccTyping){clearInterval(ccTimer);ccTyping=false;$('ccTyped').textContent=CC[ccStep].t;return;}
  if(ccStep<CC.length-1){ccStep++;AU.play('select');ccShow();}else ccFinish();
 }
 function ccFinish(){clearInterval(ccTimer);ccOpen=false;$('cc').hidden=true;start();}
