@@ -64,6 +64,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .stat{background:#fffaf0;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
 .stat b{display:block;font:900 26px/1.1 "Noto Serif TC",serif;color:var(--ember);white-space:nowrap}
 .stat span{font-size:13px;color:var(--mute);line-height:1.35;display:block;margin-top:4px}
+.stats.three{grid-template-columns:repeat(3,minmax(0,1fr))}.stats.three .stat b{white-space:normal;font-size:24px}.stats.three .stat.word b{font-size:18px;line-height:1.25}
+.period b{display:inline-block;background:var(--teal);color:#fff;border-radius:5px;font-size:12px;font-weight:700;padding:1px 7px;margin-right:7px;vertical-align:1px}
+@media(max-width:640px){.stats.three{gap:7px}.stats.three .stat{padding:8px 8px}.stats.three .stat b{font-size:19px}.stats.three .stat.word b{font-size:15px}.stats.three .stat span{font-size:11.5px}}
 #panel h3{font-size:15px;color:var(--brass);margin:18px 0 8px;font-weight:700}
 #panel ul{margin:0;padding-left:1.2em}
 #panel li{margin:0 0 6px}
@@ -464,45 +467,53 @@ const PL=[
  lead:'目前的遠征：在台北市電腦公會負責資訊月暨臺灣教育科技展的企劃，從品牌轉型、數位服務、商業合作到活動策展都參與其中。',
  h:'工作重點',items:['資訊月品牌轉型：由 3C 展售轉向科技學習平台','會員行銷平台建置 PM','商業合作與招商、異業贊助','活動策展：主題館、講座論壇與交流活動'],
  tags:['科技展會','品牌轉型','平台 PM','商業合作','活動策展'],note:'詳細成果與作品，請進城看我的核心能力。'},
-{id:'tower',zone:'in',name:'黎明鐘塔',topic:'品牌策略與議題洞察',x:500,y:830,sum:'從 3C 展售走向科技學習平台',
- period:'代表作：資訊月品牌轉型・2024 – 2026',
- imgs:[['w03.jpg','資訊月現場']],
- lead:'參與資訊月由「3C 展售」形象轉向「科技學習平台」：維持展覽宗旨，把展示主題與服務轉向科技學習，並將 AI 與科技議題轉化為展示、講堂與互動體驗。',
- stats:[['2024','邁向 AI 新生活'],['2025','看見 AI 進行式'],['2026','共創 AI 新時代']],
- h:'我怎麼做',items:['參與品牌定位與展區內容規劃','產出：科技主題館、公共講堂、分眾議題與數位活動服務','將趨勢議題轉譯成一般觀眾能參與的體驗'],
- tags:['議題洞察','使用者導向','趨勢轉譯'],note:'品牌轉型為團隊專案，個人貢獻為主題與內容規劃。'},
-{id:'forge',zone:'in',name:'齒輪工坊',topic:'數位服務與平台 PM',x:1490,y:850,sum:'報名系統 50+ 項功能優化',
- period:'代表作：會員行銷／活動平台建置',
+{id:'tower',zone:'in',name:'秩序鐘塔',topic:'結構化邏輯思考',x:500,y:830,sum:'把行銷活動與互動機制綁在一起',
+ work:'NBA 主題活動｜國泰優惠 APP（聯合線上）',
+ lead:'把一檔行銷活動拆成「目標 → 機制 → 體驗流程」：以 NBA 為主題規劃每日登入的網頁遊戲，透過互動機制推廣國泰優惠 APP 的服務。',
+ cards:[['機制綁定','行銷活動與遊戲機制結合'],['流程設計','從進站、參與到回訪的體驗流程'],['每日登入','以互動誘因推廣 APP 服務']],
+ imgs:[['w10.jpg','國泰優惠 APP｜NBA 主題網頁遊戲']],
+ how:['先釐清活動目標與受眾，再決定要用什麼機制','把 NBA 主題轉成每天都能參與的網頁遊戲','串起登入、參與、回訪的流程，讓 APP 服務自然被使用'],
+ traits:['系統化思考','需求分析','流程設計'],note:'資料：過往工作成果集｜未提供成效數字的案例以工作貢獻呈現。'},
+{id:'forge',zone:'in',name:'齒輪工坊',topic:'數位服務與平台 PM',x:1490,y:850,sum:'三年累積 2.4 萬+ 註冊用戶',
+ work:'會員行銷／活動平台建置（台北市電腦公會）',
+ lead:'因應品牌轉型與大量活動需求，擔任會員行銷平台建置 PM：整合民眾、廠商及主辦方的需求，規劃活動與會員服務，協調系統功能與上線執行。',
+ cards:[['2.4 萬+','三年內累積註冊用戶，成為會員再行銷名單'],['50+ 項','既有報名系統功能優化'],['25%','參展廠商使用潛客系統（2024）']],
  imgs:[['w04.jpg','實際活動平台畫面']],
- lead:'擔任會員行銷平台建置 PM，訪談內外部使用者，把現場痛點整理成需求，推動參觀報名系統持續優化。',
- stats:[['50+ 項','參觀報名系統功能優化'],['25%','參展商使用潛客系統（2024 下半年）']],
- h:'我怎麼做',items:['訪談觀眾、參展商與內部同事，整理需求清單與優先順序','與廠商協作規格、驗收與上線後修正','把系統當成品牌體驗的一部分：報名順不順，就是第一印象'],
- tags:['需求訪談','平台 PM','跨部門協調','使用者體驗']},
-{id:'guild',zone:'in',name:'盟約商會',topic:'商業開發與資源整合',x:450,y:1300,sum:'12 間付費 ＋ 7 間資源交換，盈餘 20 萬',
- period:'代表作：2025 下半年 AI 生活展區',
+ how:['民眾端：活動查詢與報名，降低參與門檻','廠商端：活動與潛客服務，讓參展有後續名單','主辦端：活動及營運管理，與廠商協作規格、驗收與上線'],
+ traits:['系統化思考','需求洞察','跨部門協調'],note:'資料：TCA 工作成果、2024 下半年及 2025 上半年評量｜新平台建置與既有系統優化分列。'},
+{id:'guild',zone:'in',name:'盟約商會',topic:'商業開發與客戶關係維護',x:450,y:1300,sum:'累積開發 300+ 間廠商',
+ work:'資訊月招商（台北市電腦公會）',
+ lead:'依展區定位開發合作對象，針對不同廠商設計付費參展、資源交換與異業贊助等合作模式，並負責後續的溝通與關係維護。',
+ cards:[['300+ 間','累積開發廠商'],['NT$20 萬','2025 下半年 AI 生活展區收支盈餘'],['12＋7＋3','付費參展＋資源交換＋異業贊助']],
  imgs:[['w05.jpg','AI 生活展區'],['w06.jpg','AI 生活展區']],
- lead:'主動接觸廠商、設計合作方案，讓參展、資源交換與異業贊助各有對應的價值交換，最後讓展區收支轉正。',
- stats:[['NT$20 萬','展區收支盈餘'],['12＋7 間','付費參展＋資源交換'],['246 間','接觸廠商'],['3 間','異業贊助']],
- h:'也做過',items:['2024 下半年接觸 273 間廠商','2025 上半年 AI 生活展區接觸 236 間廠商'],
- tags:['商業開發','提案與議價','資源整合','異業合作'],note:'20 萬為專案成果，非個人營收；各期接觸家數可能重疊，不做加總。'},
-{id:'plaza',zone:'in',name:'篝火廣場',topic:'活動策展與品牌體驗',x:1000,y:1118,sum:'主題館四天約 7,415 人次',
- period:'代表作：資訊月／臺灣教育科技展、Omi 小心肝俱樂部',
- imgs:[['w07.jpg','主題館與講堂活動'],['w08.jpg','主題館與講堂活動'],['w09.jpg','Omi 小心肝俱樂部｜線上線下整合活動']],
- lead:'把展區、論壇、交流活動與工作坊串成完整體驗，讓觀眾來看、廠商來談、議題被聽見。',
- stats:[['7,415','主題館四天人次'],['10+ 場','主辦講座與論壇'],['32 間／53 人','首辦展中廠商交流 After Party'],['40 間／62 人','展場行銷實務工作坊']],
- h:'其他場次',items:['主題論壇相關 13 場（2024 下半年）','產業交流茶會 34 人','GEO 工作坊實到 57 人','AI 創新獎 3 支影片；徵件說明會北中南 3 場直播'],
- tags:['策展','活動企劃','從零到一','跨組織協作']},
-{id:'barracks',zone:'in',name:'吟遊劇場',topic:'整合行銷與影音企劃',x:1240,y:1442,sum:'影片企劃 × 觀光活動 × 運動行銷',
- period:'代表作：合金彈頭：覺醒、農會茶旅行、NBA 主題活動',
- imgs:[['w15.jpg','合金彈頭：覺醒｜宣傳影片'],['w14.jpg','中華民國農會｜茶旅行'],['w10.jpg','國泰優惠 APP｜網頁遊戲']],
- lead:'把一個主題拆成影片、活動、社群與合作夥伴，讓品牌訊息在不同通路一起發聲。',
- h:'代表作品',items:['合金彈頭：覺醒（超人氣新媒體）：預算逾百萬元的遊戲上市宣傳，規劃宣傳影片與網紅影音合作','中華民國農會｜茶旅行（聯合線上）：整合觀光議題、店家、網紅合作與投票互動活動','NBA 主題活動（聯合線上）：百威 NBA 與國泰優惠 APP 網頁遊戲等運動主題互動行銷'],
- tags:['影音企劃','網紅合作','整合行銷','觀光行銷','運動行銷']},
+ how:['設計不同合作模式，促成付費進駐','以資源互惠方式擴大展區內容','共同策展並洽談品牌贊助'],
+ traits:['商業開發','提案與議價','客戶關係維護'],note:'盈餘為展區專案成果，非個人營收。資料：2025 下半年溝通評量、TCA 工作成果。'},
+{id:'plaza',zone:'in',name:'篝火廣場',topic:'實體活動策展與資源整合',x:1000,y:1118,sum:'結合藝人、網紅與實體策展',
+ work:'Omi 小心肝俱樂部（超人氣新媒體）、資訊月／臺灣教育科技展「共創資訊月」（台北市電腦公會）',
+ lead:'從線上社群走到實體現場：Omi 小心肝俱樂部結合藝人、網紅與實體策展，把品牌互動轉化為面對面的體驗；在資訊月，則把議題、講者與合作夥伴串成完整的現場體驗。',
+ cards:[['藝人＋網紅','Omi 結合藝人、網紅與實體策展'],['7,415','2025 主題館四天展期人次'],['10+ 場','主辦講座與論壇']],
+ imgs:[['w09.jpg','Omi 小心肝俱樂部｜線上線下整合活動'],['w03.jpg','共創資訊月｜現場活動'],['w07.jpg','主題館與講堂活動']],
+ how:['Omi 小心肝俱樂部：規劃線上線下整合活動，串連藝人、網紅與實體場地','資訊月：議題、講者、流程、宣傳到現場執行皆可自主規劃','串連廠商與社群：展中交流 After Party（32 間廠商・53 人）、展場行銷實務工作坊（40 間・62 人）'],
+ traits:['從零到一','執行力','資源整合','服務導向'],note:'資料：TCA 工作成果、2024 下半年及 2025 下半年評量、過往工作成果集。'},
+{id:'barracks',zone:'in',name:'吟遊劇場',topic:'整合行銷企劃',x:1240,y:1442,sum:'影音 × 觀光 × 文化的整合行銷',
+ work:'合金彈頭：覺醒宣傳、農會茶旅行標案、桃園市政府文化局「文化桃園」標案',
+ lead:'把一個主題拆成影片、活動、社群與合作夥伴，讓品牌與公部門的訊息在不同通路一起發聲。',
+ cards:[['百萬+','遊戲上市宣傳預算（合金彈頭：覺醒）'],['2 件','觀光與文化標案（農會茶旅行、文化桃園）'],['紙本→數位','文化桃園刊物轉為數位策展']],
+ imgs:[['w15.jpg','合金彈頭：覺醒｜宣傳影片'],['w14.jpg','中華民國農會｜茶旅行'],['w12.jpg','桃園市政府文化局｜文化桃園數位策展']],
+ how:['合金彈頭：覺醒（超人氣新媒體）：遊戲上市宣傳及網紅影音合作','農會茶旅行（聯合線上）：整合觀光議題、店家、網紅合作與投票互動活動','文化桃園（聯合線上）：紙本刊物轉為數位策展、旅遊專欄、知識問答及打卡活動'],
+ traits:['整合行銷','標案企劃','影音企劃','內容轉譯'],note:'具獨立撰寫服務建議書經驗。其他服務品牌／單位：Adidas・Nike・Men’s Biore・力麗觀光・百威・新北市水利局。'},
 {id:'library',zone:'in',name:'星圖書閣',topic:'內容轉譯與 AI 協作',x:1540,y:1300,sum:'這個網站，就是我的 AI 協作作品',
- period:'代表作：你正在逛的「遠征紀錄」',
- lead:'你正在探索的這個網站，就是我的 AI 協作作品：世界觀、動線、文案與互動由我定義，AI 協助加速研究、撰寫程式與繪製畫面，最後由我查核與修正。',
- steps:['定義問題與限制條件','議題研究・方案推演','內容與視覺原型','人工查核與落地修正'],
- h2:'常用工具',tags:['ChatGPT','Gemini','NotebookLM','Canva','Claude'],note:'人的判斷定義起點與終點，AI 負責擴展中間的研究、推演與產出。'},
+ work:'你正在逛的「遠征紀錄」網站、展場與教育的 AI 應用',
+ lead:'以 AI 擴展企劃能力，而非取代判斷。你正在逛的這個網站，世界觀、動線與文案由我定義，AI 協助研究、撰寫程式與繪製畫面，最後由我查核與修正。',
+ cards:[['5 步驟','定義問題 → 研究分析 → 方案推演 → 內容原型 → 人工驗證'],['3 個應用','展場任務、展區招商企劃、科技教育工作坊'],['這個網站','從企劃、程式到畫面，與 AI 協作完成']],
+ how:['AI 導覽／展場任務：拆解參觀者動線、興趣分眾、掃描及兌換流程','展區與招商企劃：比較展示分類與合作方向，製作視覺原型及提案','科技教育工作坊：依受眾需求規劃 AI 工具體驗、學習內容與課程'],
+ traits:['自主學習','問題拆解','批判性思考','視覺溝通'],note:'常用工具：ChatGPT、Gemini、NotebookLM、Canva、Claude｜未量化工時節省，不宣稱效率提升比例。'},
+{id:'cabin',zone:'in',name:'旅人小屋',topic:'其他個人能力',x:785,y:1442,sum:'攝影美感・TOEIC 670・日文 N4 考取中',
+ work:'攝影、語言與證照',
+ lead:'工作之外持續累積的隨身技能：用攝影練習構圖與美感，用語言能力擴大溝通的範圍。',
+ cards:[['攝影','美學素養與構圖訓練'],['TOEIC 670','英語能力'],['N4 考取中','日語能力（JLPT）']],
+ how:['攝影：持續拍攝與後製，培養畫面構圖與美學判斷','英語：TOEIC 670','日語：JLPT N4 考取中'],
+ traits:['美學素養','跨語言溝通','自主學習']},
 {id:'pigeon',zone:'in',name:'信鴿驛站',topic:'下一站與聯絡',x:1260,y:790,sum:'想一起工作？從這裡寄信',
  period:'目前在職，關注品牌端機會',
  lead:'以品牌思維理解需求、以 PM 思維解決問題、以 AI 擴展能力、以實際成果證明價值。',
@@ -555,6 +566,7 @@ function pyr(g,x,y,w,d,z,rh,c,ov){ov=ov==null?10:ov;const a=P(x+w/2,y+d/2,z+rh),
 function win(f,u,v,w,h){f.fillStyle='#2a1f16';f.fillRect(u-2,v-2,w+4,h+4);f.fillStyle='#a9cfe0';f.fillRect(u,v,w,h);f.fillStyle='#e6f3f8';f.fillRect(u,v,w*.42,h*.42);f.fillStyle='#2a1f16';f.fillRect(u+w/2-1,v,2,h);}
 function door(f,u,b,w,h){w=w||26;h=h||34;f.fillStyle='#24180f';f.beginPath();f.moveTo(u-w/2,b);f.lineTo(u-w/2,b-h+w/2);f.arc(u,b-h+w/2,w/2,Math.PI,0);f.lineTo(u+w/2,b);f.fill();f.fillStyle='#8a5a34';f.fillRect(u-w/2+4,b-h+w/2,w-8,h-w/2);f.fillStyle='#24180f';f.fillRect(u-1,b-h+w/2,2,h-w/2);}
 function bricks(f,w,h,c,step){f.strokeStyle=c||'rgba(0,0,0,.16)';f.lineWidth=1;for(let v=step||9;v<h;v+=step||9){f.beginPath();f.moveTo(0,v);f.lineTo(w,v);f.stroke();}}
+function camSign(g,x,y,s){g.save();g.translate(x,y);g.scale(s,s);g.fillStyle='#3b2a1d';g.beginPath();g.roundRect?g.roundRect(-17,-13,34,26,5):g.rect(-17,-13,34,26);g.fill();g.fillStyle='#efe4cc';g.fillRect(-11,-6,22,14);g.fillRect(-5,-9,8,4);g.fillStyle='#2f7f7a';g.beginPath();g.arc(0,1,5,0,7);g.fill();g.fillStyle='#d6b26a';g.fillRect(6,-4,3,2);g.restore();}
 function crestAt(g,x,y,s){g.save();g.translate(x,y);g.scale(s,s);g.fillStyle='#1f4f4b';g.strokeStyle='#d6b26a';g.lineWidth=2;g.beginPath();g.moveTo(0,-20);g.lineTo(17,-14);g.lineTo(17,0);g.bezierCurveTo(17,11,9,18,0,21);g.bezierCurveTo(-9,18,-17,11,-17,0);g.lineTo(-17,-14);g.closePath();g.fill();g.stroke();g.fillStyle='#d6b26a';g.beginPath();g.moveTo(0,-13);g.lineTo(3,-2);g.lineTo(13,1);g.lineTo(3,4);g.lineTo(0,15);g.lineTo(-3,4);g.lineTo(-13,1);g.lineTo(-3,-2);g.fill();g.restore();}
 /* static props: a 3D object pre-rendered into a sprite at its iso screen position */
 const B={};
@@ -599,6 +611,7 @@ house('library',1430,1170,220,110,{wall:'#bcbfc3',roof:'#4f6690',wh:66,rh:50},g=
  g.strokeStyle='rgba(255,255,255,.25)';g.lineWidth=1.5;for(let i=-2;i<=2;i++){g.beginPath();g.ellipse(s[0],s[1],Math.abs(i)*r/2.6+.1,r*1.05,0,Math.PI,0);g.stroke();}
  g.fillStyle='#d6b26a';g.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rr=i%2?5:12;g.lineTo(s[0]+Math.cos(a)*rr,s[1]-r-14+Math.sin(a)*rr);}g.fill();});
 B.library.top=66+50+50;
+house('cabin',700,1330,170,90,{wall:'#b98a5e',roof:'#5f7a4a',wh:54,rh:44,timber:true,ridge:'y',front:(f,w)=>camSign(f,w*.8,20,.85)},g=>{box(g,690,1395,18,14,0,14,'#7a5a3a');});
 house('pigeon',1210,700,100,70,{wall:'#cbbda6',roof:'#8a8378',wh:52,rh:40,ridge:'y'},g=>{onFront(g,1210,700,100,70,52,f=>{f.fillStyle='#2a1f16';for(let i=0;i<3;i++){f.beginPath();f.arc(30+i*20,-14+(i===1?-8:0),5,Math.PI,0);f.lineTo(30+i*20+5,-12+(i===1?-8:0));f.lineTo(30+i*20-5,-12+(i===1?-8:0));f.fill();}});});
 /* clock tower */
 {const x=440,y=720,w=120,d=90,wh=230,rh=110;shadowOf(x,y,w,d,wh+60);
@@ -675,7 +688,7 @@ const oak=mk(80,96,(g)=>{g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(40
 function dseg(x,y,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy);}
 function near(x,y){if(x>1440&&y>30&&y<520)return true;for(let i=1;i<NROAD.length;i++)if(dseg(x,y,NROAD[i-1],NROAD[i])<56)return true;if(y>500&&y<640)return true;if(Math.abs(x-1000)<70&&y>400)return true;for(const k in B){const b=B[k];if(x>b.x-60&&x<b.x+b.w+60&&y>b.y-60&&y<b.y+b.d+60)return true;}return false;}
 for(let i=0;i<170;i++){const x=20+rnd()*1960,y=Y0+40+rnd()*(540-Y0-40);if(near(x,y))continue;bb(pine[i%3],x,y,32,104);}
-[[230,700],[290,940],[650,1000],[780,1230],[300,1440],[640,1450],[1440,1480],[1700,1450],[1760,980],[1300,1000],[1720,700],[620,880],[1200,1220],[230,1080],[1770,1200],[820,1480]].forEach(([x,y])=>bb(oak,x,y,40,90));
+[[230,700],[290,940],[650,1000],[780,1230],[300,1440],[640,1450],[1440,1480],[1700,1450],[1760,980],[1300,1000],[1720,700],[620,880],[1200,1220],[230,1080],[1770,1200]].forEach(([x,y])=>bb(oak,x,y,40,90));
 
 /* ---------- ground ---------- */window.__st='ground';
 const ground=mk(WW,WH,(g)=>{
@@ -684,7 +697,7 @@ const ground=mk(WW,WH,(g)=>{
  g.fillStyle='#93a86a';g.fillRect(164,600,1672,920);
  for(let i=0;i<2200;i++){const x=164+rnd()*1672,y=600+rnd()*920;g.fillStyle=['#9fb276','#87a060','#a6b57e','#7f9a58'][i%4];g.beginPath();g.ellipse(x,y,3+rnd()*12,2+rnd()*5,0,0,7);g.fill();}
  window.__st='ground:roads';const road=(pts,w,c)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();};
- const roads=[[[1000,610],[1000,1330]],[[1000,1060],[500,960],[500,830]],[[1000,1060],[1490,960],[1490,850]],[[1000,1060],[450,1180],[450,1300]],[[1000,1060],[1540,1180],[1540,1300]],[[1000,720],[740,760]],[[1000,720],[1260,770]],[[1000,1442],[1000,1500]],[[1000,1442],[1240,1442]],[[1000,600],[1000,470]],NROAD];
+ const roads=[[[1000,610],[1000,1330]],[[1000,1060],[500,960],[500,830]],[[1000,1060],[1490,960],[1490,850]],[[1000,1060],[450,1180],[450,1300]],[[1000,1060],[1540,1180],[1540,1300]],[[1000,720],[740,760]],[[1000,720],[1260,770]],[[1000,1442],[1000,1500]],[[1000,1442],[1240,1442]],[[1000,1442],[785,1442]],[[1000,600],[1000,470]],NROAD];
  roads.forEach(r=>road(r,52,'#b39e78'));roads.forEach(r=>road(r,42,'#d8c69e'));
  window.__st='ground:speckle';const ID=g.getImageData(0,0,WW,WH).data;for(let i=0;i<5000;i++){const x=rnd()*WW,y=rnd()*WH;const o=((y|0)*WW+(x|0))*4,d=[ID[o],ID[o+1]];if(d[0]>210&&d[0]<222&&d[1]>190){g.fillStyle=rnd()<.5?'#c6b38c':'#e6d7b2';g.fillRect(x,y,5,3);}}
  g.fillStyle='#d8c69e';g.beginPath();g.arc(1000,1060,160,0,7);g.fill();
@@ -752,10 +765,12 @@ function house(g,w,d,o){
  g.fillStyle='rgba(255,255,255,.08)';g.fillRect(-6,ry,w+12,4);
  if(o.chim){g.fillStyle='#4c4640';g.fillRect(w*.75,ry-26,16,34);g.fillStyle='#2e2a26';g.fillRect(w*.75-2,ry-28,20,5);}
 }
+function camSign(g,x,y,s){g.save();g.translate(x,y);g.scale(s,s);g.fillStyle='#3b2a1d';g.beginPath();g.roundRect?g.roundRect(-17,-13,34,26,5):g.rect(-17,-13,34,26);g.fill();g.fillStyle='#efe4cc';g.fillRect(-11,-6,22,14);g.fillRect(-5,-9,8,4);g.fillStyle='#2f7f7a';g.beginPath();g.arc(0,1,5,0,7);g.fill();g.fillStyle='#d6b26a';g.fillRect(6,-4,3,2);g.restore();}
 function crestAt(g,x,y,s){g.save();g.translate(x,y);g.scale(s,s);g.fillStyle='#1f4f4b';g.strokeStyle='#d6b26a';g.lineWidth=2;g.beginPath();g.moveTo(0,-20);g.lineTo(17,-14);g.lineTo(17,0);g.bezierCurveTo(17,11,9,18,0,21);g.bezierCurveTo(-9,18,-17,11,-17,0);g.lineTo(-17,-14);g.closePath();g.fill();g.stroke();g.fillStyle='#d6b26a';g.beginPath();g.moveTo(0,-13);g.lineTo(3,-2);g.lineTo(13,1);g.lineTo(3,4);g.lineTo(0,15);g.lineTo(-3,4);g.lineTo(-13,1);g.lineTo(-3,-2);g.fill();g.restore();}
 const B={};
 function bld(id,x,y,w,d,o,extra){const H=o.wh+o.rh+40;prop(x,y,w,d,H,24,(g)=>{house(g,w,d,o);extra&&extra(g,w,d);});B[id]={x,y,w,d,top:y+d*.35-o.wh-o.rh};const n=Math.max(2,Math.round(w/60));for(let i=0;i<n;i++){const wx=x+(i+.5)*w/n;if(Math.abs(wx-(x+w/2))<26)continue;lights.push([wx,y+d-o.wh+20,46,'#f2a050']);}lights.push([x+w/2,y+d-10,60,'#f0a048']);}
 bld('barracks',1120,1330,240,90,{wall:'#cdbb9f',roof:'#8a5440',roofD:'#643a2c',wh:62,rh:56,timber:true},(g,w)=>{crestAt(g,w/2,28-62,1.1);});
+bld('cabin',700,1330,170,90,{wall:'#b98a5e',roof:'#5f7a4a',roofD:'#455a36',wh:56,rh:50,timber:true},(g,w)=>{camSign(g,w*.8,28-56+20,.9);});
 bld('forge',1390,730,200,100,{wall:'#aaa49b',roof:'#5a7584',roofD:'#3f5562',wh:60,rh:52,chim:true},(g,w,d)=>{g.fillStyle='#d6b26a';g.beginPath();g.arc(w-24,d-60+18,9,0,7);g.fill();g.fillStyle='#5d5953';g.beginPath();g.arc(w-24,d-60+18,4,0,7);g.fill();});
 bld('guild',330,1180,240,100,{wall:'#d6c19c',roof:'#a8513a',roofD:'#7a3a29',wh:60,rh:54,timber:true},(g,w,d)=>{const cs=['#a83c2c','#d6b26a','#2f7f7a'];for(let i=0;i<3;i++){g.fillStyle=cs[i];g.beginPath();g.moveTo(14+i*76,d-46);g.lineTo(66+i*76,d-46);g.lineTo(72+i*76,d-34);g.lineTo(8+i*76,d-34);g.fill();}});
 bld('library',1430,1170,220,110,{wall:'#bcbfc3',roof:'#4f6690',roofD:'#384a6c',wh:66,rh:60},(g,w,d)=>{const ry=d*.35-66-60;g.fillStyle='#384a6c';g.beginPath();g.arc(w/2,ry+4,34,Math.PI,0);g.fill();g.fillStyle='#d6b26a';g.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,r=i%2?5:12;g.lineTo(w/2+Math.cos(a)*r,ry-12+Math.sin(a)*r);}g.fill();});
@@ -786,7 +801,7 @@ const oak=mk(80,96,(g)=>{g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(40
 function dseg(x,y,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy);}
 function near(x,y){if(x>1440&&y>30&&y<520)return true;for(let i=1;i<NROAD.length;i++)if(dseg(x,y,NROAD[i-1],NROAD[i])<56)return true;if(y>520&&y<640)return true;if(Math.abs(x-1000)<70&&y>400)return true;for(const k in B){const b=B[k];if(x>b.x-70&&x<b.x+b.w+70&&y>b.y-40&&y<b.y+b.d+90)return true;}return false;}
 for(let i=0;i<170;i++){const x=20+rnd()*1960,y=Y0+170+rnd()*(540-Y0-170);if(near(x,y))continue;const s=pine[i%3];props.push({spr:s,dx:x-32,dy:y-104,base:y});}
-[[230,700],[290,940],[650,1000],[780,1230],[300,1440],[640,1450],[1440,1480],[1700,1450],[1760,980],[1300,1000],[1720,700],[620,880],[1200,1220],[230,1080],[1770,1200],[820,1480]].forEach(([x,y])=>props.push({spr:oak,dx:x-40,dy:y-90,base:y}));
+[[230,700],[290,940],[650,1000],[780,1230],[300,1440],[640,1450],[1440,1480],[1700,1450],[1760,980],[1300,1000],[1720,700],[620,880],[1200,1220],[230,1080],[1770,1200]].forEach(([x,y])=>props.push({spr:oak,dx:x-40,dy:y-90,base:y}));
 
 props.sort((a,b)=>a.base-b.base);
 return{props,lights,fires,flags,B};})();
@@ -1075,13 +1090,13 @@ function render3D(){
  if(target){const q=P(target[0],target[1]);ctx.strokeStyle='rgba(214,178,106,.85)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(q[0],q[1],(12+Math.sin(T*6)*2)*1.1,(12+Math.sin(T*6)*2)*.55,0,0,7);ctx.stroke();}
  const L=cx-160,R=cx+vw+160,Tp=cy-120,Bt=cy+vh+300;
  // dynamic objects (player, giants, fires, flags) are slotted between static props by footprint
- const ps=P(S.x,S.y),dyn=[{x:S.x,y:S.y,bb:[ps[0]-30,ps[1]-70-(S.air||0),ps[0]+30,ps[1]+8],f:()=>drawPlayer(ctx)}];
+ const ps=P(S.x,S.y),dyn=[{pl:1,x:S.x,y:S.y,bb:[ps[0]-30,ps[1]-70-(S.air||0),ps[0]+30,ps[1]+8],f:()=>drawPlayer(ctx)}];
  GI.forEach(g=>{if(g.st==='dead')return;const q=P(g.x,g.y);if(q[0]<L-200||q[0]>R+200)return;dyn.push({x:g.x,y:g.y,bb:[q[0]-160,q[1]-260,q[0]+160,q[1]+20],f:()=>drawGiant(ctx,g)});});
  fires.forEach(f=>dyn.push({x:f.x,y:f.y,bb:[f.sx-14,f.sy-30,f.sx+14,f.sy+4],f:()=>fire(ctx,f.sx,f.sy,f.s)}));
  flags.forEach(f=>{const q=P(f[0],f[1],f[2]);dyn.push({x:f[0],y:f[1],bb:[q[0]-4,q[1]-74,q[0]+44,q[1]+2],f:()=>flag(ctx,q[0],q[1]-70,f[3])});});
  dyn.forEach(d=>{d.i=dynIdx(d);});dyn.sort((p,q)=>p.i-q.i||(p.x+p.y)-(q.x+q.y));let di=0;
  /* tall props drawn over the player fade out so the player is never lost behind them */
- const pi=dyn[0].i,pb=[ps[0]-12,ps[1]-46-(S.air||0),ps[0]+12,ps[1]+2];
+ const pi=dyn.find(d=>d.pl).i,pb=[ps[0]-12,ps[1]-46-(S.air||0),ps[0]+12,ps[1]+2];
  for(let i=0;i<props.length;i++){while(di<dyn.length&&dyn[di].i<i){dyn[di].f();di++;}const p=props[i],q=p.bb;if(q[2]<L||q[0]>R||q[3]<Tp||q[1]>Bt)continue;
   const fade=S.started&&i>pi&&p.H>=40&&q[0]<pb[2]&&q[2]>pb[0]&&q[1]<pb[1]&&q[3]>pb[3]-30;
   if(fade){p.fa=Math.max(.35,(p.fa==null?1:p.fa)-.06);}else if(p.fa!=null&&p.fa<1){p.fa=Math.min(1,p.fa+.06);}
@@ -1186,14 +1201,16 @@ function openPanel(p){
  panelOpen=true;target=null;$('prompt').hidden=true;$('act').hidden=true;
  const isNew=!S.found.has(p.id);S.found.add(p.id);$('cnt').textContent=S.found.size;refreshAtk(isNew&&p.id!=='pigeon');AU.play('open');if(isNew){setTimeout(()=>AU.play('item'),160);if(p.id!=='pigeon')setTimeout(()=>AU.play('level'),520);if(!dashNotified&&dashOK()){dashNotified=true;setTimeout(()=>{AU.play('slay');toast('🔓 解鎖新技能：鉤索突進斬！在巨人附近按斬擊，就能射出鉤索飛撲過去斬擊。',6000);},900);}}
  curP=p;$('pPlace').textContent=`${p.zone==='in'?'灰石城・核心能力':'牆外荒野・經歷'}・${p.name}`;$('pPos').textContent=`${PL.indexOf(p)+1} / ${PL.length}`;
- let h=`<h2>${p.topic}</h2><p class="period">${p.period}</p>`;
- if(p.imgs)h+=`<div class="gal${p.imgs.length===1?' one':''}">${p.imgs.map(m=>`<figure><img src="${m[0]}" alt="${m[1]}" loading="lazy"><figcaption>${m[1]}</figcaption></figure>`).join('')}</div>`;
+ let h=`<h2>${p.topic}</h2><p class="period">${p.work?`<b>代表作</b>${p.work}`:p.period}</p>`;
  if(p.mail)h+=`<p class="lead">${p.lead}</p><p class="lead">歡迎來信聊聊合作或職缺：<br><a href="mailto:jimmy1992419@gmail.com" style="color:#c4561a;font-weight:700;font-size:18px">jimmy1992419@gmail.com</a></p>`;else h+=`<p class="lead">${p.lead}</p>`;
- if(p.stats)h+=`<div class="stats">${p.stats.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>`;
+ const cs=p.cards||p.stats;if(cs)h+=`<div class="stats${p.cards?' three':''}">${cs.map(s=>`<div class="stat${/[^0-9.,+＋%$NT 萬間件項場]/.test(s[0])?' word':''}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>`;
+ if(p.imgs)h+=`<div class="gal${p.imgs.length===1?' one':''}">${p.imgs.map(m=>`<figure><img src="${m[0]}" alt="${m[1]}" loading="lazy"><figcaption>${m[1]}</figcaption></figure>`).join('')}</div>`;
+ if(p.how)h+=`<h3>我怎麼做</h3><ul>${p.how.map(x=>`<li>${x}</li>`).join('')}</ul>`;
  if(p.radar)h+=radar();
  if(p.steps)h+=`<h3>四步工作法</h3><ul class="steps">${p.steps.map(s=>`<li>${s}</li>`).join('')}</ul>`;
  if(p.items)h+=`<h3>${p.h}</h3><ul>${p.items.map(s=>`<li>${s}</li>`).join('')}</ul>`;
- if(p.tags)h+=`<h3>${p.h2||(p.items?'關鍵詞':p.h)}</h3><div class="tags">${p.tags.map(s=>`<span>${s}</span>`).join('')}</div>`;
+if(p.traits)h+=`<h3>展現特質</h3><div class="tags">${p.traits.map(x=>`<span>${x}</span>`).join('')}</div>`;
+ else if(p.tags)h+=`<h3>${p.h2||(p.items?'關鍵詞':p.h)}</h3><div class="tags">${p.tags.map(s=>`<span>${s}</span>`).join('')}</div>`;
  if(p.note)h+=`<p class="note">${p.note}</p>`;
  const nx=PL.find(q=>!S.found.has(q.id));
  h+=`<div class="next">${nx?`<span>還沒去：<b style="color:#2a2520">${nx.name}</b>（${nx.topic}）</span><button class="btn" data-go="${nx.id}">前往</button>`:`<span>${PL.length} 個地點都探索完了，謝謝你走完這趟遠征。</span>`}</div>`;
@@ -1222,6 +1239,7 @@ function toast(m,ms){const t=$('toast');t.textContent=m;t.style.opacity=1;clearT
 
 /* ---------- list ---------- */
 const LOG=[
+ ['v4.3','2026-12-16',['牆內重新規劃：鐘塔改名「秩序鐘塔」並對應結構化邏輯思考，新增「旅人小屋」介紹攝影與語言能力','每一站改為統一格式：代表作、三張成果卡、作品圖、我怎麼做、展現特質','各站內容對應作品集簡報，更新廠商開發 300+ 間、會員註冊 2.4 萬+ 等成果']],
  ['v4.2','2026-12-14',['角色建立畫面固定版面：對話框與角色資料卡高度不再隨文字展開而變動，角色大小保持一致']],
  ['v4.1','2026-12-14',['進入頁改版：精簡標題、更新職能標語與開場文字，操作說明改為醒目的提示卡','角色建立四頁的對話改寫為新的自我介紹']],
  ['v4.0','2026-12-14',['地圖新增 3D 立體視角（預設）：建築、城牆、營地、巨人都有立體深度與光影','可用畫面上的「視角」按鈕或 V 鍵切換回經典 2D 視角','3D 視角中角色走到高建築後方時，建築會自動半透明']],
