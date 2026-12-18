@@ -238,6 +238,12 @@ svg[data-p="3"] .blush,svg[data-p="4"] .blush{display:none}
 .gal.one figure{flex-basis:100%}
 .gal img{display:block;width:100%;height:210px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#efe6d2;cursor:zoom-in}
 .gal figcaption{font-size:12.5px;color:var(--mute);margin-top:5px}
+.car{position:relative;margin:0 0 16px}.car .gal{margin:0}.car .gal figure{flex-basis:100%}
+.cv{position:absolute;top:84px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fffaf0e6;color:#5a3f10;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 2px 8px #0002;display:grid;place-items:center;padding:0 0 3px}
+.cv.l{left:8px}.cv.r{right:8px}.cv[disabled]{opacity:.35;cursor:default}
+.cn{position:absolute;top:10px;right:10px;background:#1d232cc0;color:#fff;font-size:12px;border-radius:10px;padding:2px 8px}
+.partners{margin:0 0 14px;font-size:15px;line-height:1.6}
+.stats.solo{grid-template-columns:minmax(0,14em)}
 #lb{position:fixed;inset:0;background:#1d1712e6;display:flex;align-items:center;justify-content:center;padding:24px;z-index:50;cursor:zoom-out}
 #lb[hidden]{display:none!important}
 #lb img{max-width:100%;max-height:100%;border-radius:6px;box-shadow:0 8px 40px #0008}
@@ -465,54 +471,53 @@ const PL=[
  lead:'任職期間經歷三次大型展覽的籌辦，並曾擔任部門的 AI 讀書會召集人，大量累積 AI 協作的經驗。',
  h:'工作重點',items:['業務開發與異業合作：開發過 300+ 間廠商','會員平台開發：活動報名系統建置 PM','實體活動策展與行銷：資訊月暨臺灣教育科技展、論壇與講座','合作廠商：中華電信、遠傳電信、Acer、英業達等'],
  tags:['AI 協作','業務開發','平台 PM','活動策展'],note:'詳細成果與作品，請進城看我的核心能力。'},
-{id:'tower',zone:'in',name:'秩序鐘塔',topic:'結構化邏輯思考',x:500,y:830,sum:'把行銷活動與互動機制綁在一起',
- work:'NBA 主題活動｜國泰優惠 APP（聯合線上）',
- lead:'把一檔行銷活動拆成「目標 → 機制 → 體驗流程」：以 NBA 為主題規劃每日登入的網頁遊戲，透過互動機制推廣國泰優惠 APP 的服務。',
- cards:[['機制綁定','行銷活動與遊戲機制結合'],['流程設計','從進站、參與到回訪的體驗流程'],['每日登入','以互動誘因推廣 APP 服務']],
- imgs:[['w10.jpg','國泰優惠 APP｜NBA 主題網頁遊戲']],
- how:['先釐清活動目標與受眾，再決定要用什麼機制','把 NBA 主題轉成每天都能參與的網頁遊戲','串起登入、參與、回訪的流程，讓 APP 服務自然被使用'],
- traits:['系統化思考','需求分析','流程設計'],note:'資料：過往工作成果集｜未提供成效數字的案例以工作貢獻呈現。'},
-{id:'forge',zone:'in',name:'齒輪工坊',topic:'數位服務與平台 PM',x:1490,y:850,sum:'三年累積 2.4 萬+ 註冊用戶',
- work:'會員平台開發：活動報名系統建置 PM（台北市電腦公會）',
- lead:'因應品牌轉型與大量活動需求，擔任會員行銷平台建置 PM：整合民眾、廠商及主辦方的需求，規劃活動與會員服務，協調系統功能與上線執行。',
- cards:[['2.4 萬+','三年內累積註冊用戶，成為會員再行銷名單'],['50+ 項','既有報名系統功能優化'],['25%','參展廠商使用潛客系統（2024）']],
- imgs:[['w04.jpg','實際活動平台畫面']],
- how:['民眾端：活動查詢與報名，降低參與門檻','廠商端：活動與潛客服務，讓參展有後續名單','主辦端：活動及營運管理，與廠商協作規格、驗收與上線'],
- traits:['系統化思考','需求洞察','跨部門協調'],note:'資料：TCA 工作成果、2024 下半年及 2025 上半年評量｜新平台建置與既有系統優化分列。'},
-{id:'guild',zone:'in',name:'盟約商會',topic:'商業開發與客戶關係維護',x:450,y:1300,sum:'開發過 300+ 間廠商',
- work:'資訊月招商（台北市電腦公會）',
- lead:'依展區定位進行業務開發與異業合作，針對不同廠商設計付費參展、資源交換與異業贊助等合作模式，並負責後續的溝通與關係維護。',
- cards:[['300+ 間','開發過的廠商'],['NT$20 萬','2025 下半年 AI 生活展區收支盈餘'],['12＋7＋3','付費參展＋資源交換＋異業贊助']],
- imgs:[['w05.jpg','AI 生活展區'],['w06.jpg','AI 生活展區']],
- how:['設計不同合作模式，促成付費進駐','以資源互惠方式擴大展區內容','共同策展並洽談品牌贊助'],
- traits:['商業開發','提案與議價','客戶關係維護'],note:'合作廠商包含中華電信、遠傳電信、Acer、英業達等。盈餘為展區專案成果，非個人營收。資料：2025 下半年溝通評量、TCA 工作成果。'},
 {id:'plaza',zone:'in',name:'篝火廣場',topic:'實體活動策展與資源整合',x:1000,y:1118,sum:'一日策展到大型展會',
  work:'Omi 小心肝俱樂部（超人氣新媒體）、資訊月／臺灣教育科技展「共創資訊月」（台北市電腦公會）',
- lead:'從線上社群走到實體現場：Omi 小心肝俱樂部是結合藝文演出、倡議與網紅行銷的一日策展；在台北市電腦公會經歷三次大型展覽的籌辦，把議題、講者與合作夥伴串成完整的現場體驗。',
- cards:[['一日策展','Omi：結合藝文演出、倡議與網紅行銷'],['7,415','2025 主題館四天展期人次'],['10+ 場','主辦講座與論壇']],
- imgs:[['w09.jpg','Omi 小心肝俱樂部｜線上線下整合活動'],['w03.jpg','共創資訊月｜現場活動'],['w07.jpg','主題館與講堂活動']],
- how:['Omi 小心肝俱樂部：規劃結合藝文演出、倡議與網紅行銷的一日策展','資訊月：議題、講者、流程、宣傳到現場執行皆可自主規劃','串連廠商與社群：展中交流 After Party（32 間廠商・53 人）、展場行銷實務工作坊（40 間・62 人）'],
- traits:['從零到一','執行力','資源整合','服務導向'],note:'資料：TCA 工作成果、2024 下半年及 2025 下半年評量、過往工作成果集。'},
-{id:'barracks',zone:'in',name:'吟遊劇場',topic:'整合行銷企劃',x:1240,y:1442,sum:'影音 × 觀光 × 文化的整合行銷',
- work:'合金彈頭：覺醒宣傳、農會茶旅行標案、桃園市政府文化局「文化桃園」標案',
- lead:'把一個主題拆成影片、活動、社群與合作夥伴，讓品牌與公部門的訊息在不同通路一起發聲。',
+ lead:'從線上社群到實體活動，發揮整合及組織能力，將每一個節點化為可落地執行的成功專案。',
+ imgs:[['w09.jpg','Omi 小心肝俱樂部｜一日策展'],['w03.jpg','共創資訊月｜現場活動'],['w07.jpg','資訊月｜主題館與講堂活動']],
+ howT:'案例列舉',how:['Omi 小心肝俱樂部：結合藝文演出、倡議與網紅行銷的一日策展','資訊月：從議題規劃、情境設計到宣傳行銷皆可自主規劃'],
+ traits:['組織能力','資源整合','提案能力']},
+{id:'forge',zone:'in',name:'齒輪工坊',topic:'會員行銷平台',x:1490,y:850,sum:'三年內累積 2.4 萬筆會員',
+ work:'會員平台開發：活動報名系統建置 PM（台北市電腦公會）',
+ lead:'因應品牌轉型與活動需求，擔任會員行銷平台的建置 PM，整合民眾、廠商與自家展覽需求，開發活動報名網站，並成為再行銷的數據與名單來源。',
+ cards:[['2.4 萬','三年內累積會員筆數']],
+ imgs:[['w04.jpg','會員行銷平台','top']],
+ how:['整合三方需求，與工程師溝通','設計操作流程，提升使用者體驗'],
+ traits:['系統化思考','需求洞察','跨部門協調']},
+{id:'barracks',zone:'in',name:'吟遊劇場',topic:'整合行銷企劃',x:1540,y:1282,sum:'影音 × 觀光 × 文化的整合行銷',
+ work:'合金彈頭：覺醒宣傳（超人氣新媒體）、農會茶旅行標案（聯合線上）、桃園市政府文化桃園標案（聯合線上）',
+ lead:'了解業主需求，發揮行銷活動的策劃能力，串聯社群、影音、內容行銷，完成品牌或公部門想要達成的行銷效果。',
  cards:[['百萬+','遊戲上市宣傳預算（合金彈頭：覺醒）'],['2 件','觀光與文化標案（農會茶旅行、文化桃園）'],['紙本→數位','文化桃園刊物轉為數位策展']],
  imgs:[['w15.jpg','合金彈頭：覺醒｜宣傳影片'],['w14.jpg','中華民國農會｜茶旅行'],['w12.jpg','桃園市政府文化局｜文化桃園數位策展']],
- how:['合金彈頭：覺醒（超人氣新媒體）：遊戲上市宣傳及網紅影音合作，超人氣新媒體期間曾於單一專案與近 40 位網紅合作','農會茶旅行（聯合線上）：整合觀光議題、店家、網紅合作與投票互動活動','文化桃園（聯合線上）：紙本刊物轉為數位策展、旅遊專欄、知識問答及打卡活動'],
- traits:['整合行銷','公部門標案','網紅行銷','內容行銷'],note:'具獨立撰寫服務建議書經驗。其他服務品牌／單位：Adidas・Nike・Men’s Biore・力麗觀光・百威・新北市水利局。'},
-{id:'library',zone:'in',name:'星圖書閣',topic:'內容轉譯與 AI 協作',x:1540,y:1300,sum:'這個網站，就是我的 AI 協作作品',
+ howT:'案例列舉',how:['合金彈頭：覺醒：遊戲上市宣傳及網紅影音合作，同時串聯近 40 位網紅與實況主','農會茶旅行標案：店家串聯、網紅踩點投票打卡活動','桃園市政府文化桃園：將紙本刊物轉譯為數位策展，同時結合觀光旅遊、知識問答，推廣桃園的歷史文化與景點'],
+ traits:['抗壓性','公部門標案','內容行銷']},
+{id:'library',zone:'in',name:'星圖書閣',topic:'內容轉譯與 AI 協作',x:1230,y:1462,sum:'這個網站，就是我的 AI 協作作品',
  work:'你正在逛的「遠征紀錄」網站、展場與教育的 AI 應用',
- lead:'以 AI 擴展企劃能力，而非取代判斷。我曾擔任部門的 AI 讀書會召集人；你正在逛的這個網站，世界觀、動線與文案由我定義，AI 協助研究、撰寫程式與繪製畫面，最後由我查核與修正。',
- cards:[['5 步驟','定義問題 → 研究分析 → 方案推演 → 內容原型 → 人工驗證'],['3 個應用','展場任務、展區招商企劃、科技教育工作坊'],['這個網站','從企劃、程式到畫面，與 AI 協作完成']],
- how:['AI 導覽／展場任務：拆解參觀者動線、興趣分眾、掃描及兌換流程','展區與招商企劃：比較展示分類與合作方向，製作視覺原型及提案','科技教育工作坊：依受眾需求規劃 AI 工具體驗、學習內容與課程'],
- traits:['自主學習','問題拆解','批判性思考','視覺溝通'],note:'常用工具：ChatGPT、Gemini、NotebookLM、Canva、Claude｜未量化工時節省，不宣稱效率提升比例。'},
-{id:'cabin',zone:'in',name:'旅人小屋',topic:'其他個人能力',x:785,y:1442,sum:'攝影美感・TOEIC 670・日文 N4 考取中',
+ lead:'擅長多種 AI 應用，加強工作效率，並曾擔任部門的 AI 讀書會召集人，與同事共同研究最新的 AI 科技趨勢與工具。',
+ howT:'我用 AI 協作什麼',how:['影片製作','試算表整理','圖片及文案素材協作','網頁製作'],
+ traits:['自主學習','AI 素養','邏輯能力']},
+{id:'guild',zone:'in',name:'盟約商會',topic:'商業開發與客戶關係維護',x:760,y:1452,sum:'開發過 300+ 間廠商',
+ work:'資訊月招商（台北市電腦公會）',
+ lead:'依照展覽的定位進行業務招商與異業合作，設計不同的合作形式，並負責溝通與關係維護。',
+ cards:[['300+ 間','開發過的廠商'],['NT$20 萬','2025 下半年 AI 生活展區收支盈餘'],['12＋7＋3','付費參展＋資源交換＋異業贊助']],
+ partners:'中華電信、遠傳電信、Acer、英業達等',
+ imgs:[['w05.jpg','資訊月'],['w06.jpg','異業合作']],
+ how:['分析對方的商業模式，了解可攻破的契機','盤點雙方合作優缺點，提案創造可交集的雙贏'],
+ traits:['積極努力','商模分析','提案能力']},
+{id:'tower',zone:'in',name:'黎明鐘塔',topic:'結構化邏輯思考',x:450,y:1282,sum:'把行銷活動與互動機制綁在一起',
+ work:'NBA 主題活動｜國泰優惠 APP（聯合線上）',
+ lead:'將結構化邏輯思考應用在業務開發、網頁製作等工作項目，並與工程師協作，完成客戶可量化的需求與目標。',
+ imgs:[['w10.jpg','國泰優惠 APP｜NBA 主題網頁遊戲']],
+ how:['釐清活動 KPI 與民眾體驗','與工程師協作開發','以內容行銷的方式呈現'],
+ traits:['系統化思考','文案邏輯','流程設計']},
+{id:'cabin',zone:'in',name:'旅人小屋',topic:'其他個人能力',x:505,y:832,sum:'攝影・TOEIC 670・日文 N4 考取中',
  work:'攝影、語言與證照',
- lead:'工作之外持續累積的隨身技能：用攝影練習構圖與美感，用語言能力擴大溝通的範圍。',
- cards:[['攝影','美學素養與構圖訓練'],['TOEIC 670','英語能力'],['N4 考取中','日語能力（JLPT）']],
- how:['攝影：持續拍攝與後製，培養畫面構圖與美學判斷','英語：TOEIC 670','日語：JLPT N4 考取中'],
- traits:['美學素養','跨語言溝通','自主學習']},
-{id:'pigeon',zone:'in',name:'信鴿驛站',topic:'下一站與聯絡',x:1260,y:790,sum:'想一起工作？從這裡寄信',
+ lead:'工作之外持續累積興趣與技能，擅長用攝影捕捉美好時光，並持續累積外語能力。',
+ cards:[['攝影','持續累積作品'],['TOEIC 670','英語能力'],['N4 考取中','日語能力（JLPT）']],
+ imgs:[['w16.jpg','攝影作品｜澀谷街景']],
+ howT:'我的其他技能',how:['攝影：持續累積作品','英語：TOEIC 670','日語：JLPT N4 考取中'],
+ traits:['美學素養','探索新知','語言能力']},
+{id:'pigeon',zone:'in',name:'信鴿驛站',topic:'下一站與聯絡',x:750,y:792,sum:'想一起工作？從這裡寄信',
  period:'目前在職，關注品牌端機會',
  lead:'以品牌思維理解需求、以 PM 思維解決問題、以 AI 擴展能力、以實際成果證明價值。',
  mail:true}
@@ -596,23 +601,23 @@ function house(id,x,y,w,d,o,extra){const wh=o.wh,rh=o.rh,H=wh+rh+(o.top||14);sha
  },true);
  B[id].top=wh+rh;
  const n=Math.max(2,Math.round(w/60));for(let i=0;i<n;i++){const u=(i+.5)*w/n;if(Math.abs(u-w/2)<26)continue;lights.push([x+u,y+d,wh-18,46]);}lights.push([x+w/2,y+d+4,14,60]);}
-house('barracks',1120,1330,240,90,{wall:'#cdbb9f',roof:'#8a5440',wh:62,rh:50,timber:true,front:(f,w)=>{crestAt(f,w/2,-2,.9);}},g=>{
+house('barracks',1420,1170,240,90,{wall:'#cdbb9f',roof:'#8a5440',wh:62,rh:50,timber:true,front:(f,w)=>{crestAt(f,w/2,-2,.9);}},g=>{
  /* little stage canopy on the side */ });
 house('forge',1390,730,200,100,{wall:'#aaa49b',roof:'#5a7584',wh:60,rh:46,front:(f,w,wh)=>{f.fillStyle='#d6b26a';f.beginPath();f.arc(w-30,22,10,0,7);f.fill();f.fillStyle='#5d5953';f.beginPath();f.arc(w-30,22,4,0,7);f.fill();f.fillStyle='#d6b26a';for(let i=0;i<8;i++){const a=i*Math.PI/4;f.fillRect(w-30+Math.cos(a)*11-2,22+Math.sin(a)*11-2,4,4);}}},g=>{
  const cx=1390+150,cy=730+64;box(g,cx,cy,18,18,60+20,52,'#5c5650');box(g,cx-3,cy-3,24,24,60+72,6,'#3a3632');});
 B.forge.smoke=[1390+159,730+73,60+80+52];
-house('guild',330,1180,240,100,{wall:'#d6c19c',roof:'#a8513a',wh:60,rh:48,timber:true,front:(f,w,wh)=>{const cs=['#a83c2c','#d6b26a','#2f7f7a'];for(let i=0;i<3;i++){if(i===1)continue;const u=14+i*76;f.fillStyle=cs[i];f.beginPath();f.moveTo(u,wh-38);f.lineTo(u+52,wh-38);f.lineTo(u+58,wh-24);f.lineTo(u-6,wh-24);f.fill();f.fillStyle='rgba(255,255,255,.35)';for(let k=0;k<4;k++)f.fillRect(u+k*16,wh-38,7,14);}}},g=>{
- [[350,1296,'#7a5a3a'],[392,1300,'#8a6a45']].forEach(([x,y,c])=>{box(g,x,y,22,16,0,16,c);});});
-house('library',1430,1170,220,110,{wall:'#bcbfc3',roof:'#4f6690',wh:66,rh:50},g=>{
- const s=P(1540,1225,66+50);const r=36;const gr=g.createLinearGradient(s[0]-r,0,s[0]+r,0);gr.addColorStop(0,'#7088b4');gr.addColorStop(.55,'#4f6690');gr.addColorStop(1,'#2f3f60');
+house('guild',640,1330,240,100,{wall:'#d6c19c',roof:'#a8513a',wh:60,rh:48,timber:true,front:(f,w,wh)=>{const cs=['#a83c2c','#d6b26a','#2f7f7a'];for(let i=0;i<3;i++){if(i===1)continue;const u=14+i*76;f.fillStyle=cs[i];f.beginPath();f.moveTo(u,wh-38);f.lineTo(u+52,wh-38);f.lineTo(u+58,wh-24);f.lineTo(u-6,wh-24);f.fill();f.fillStyle='rgba(255,255,255,.35)';for(let k=0;k<4;k++)f.fillRect(u+k*16,wh-38,7,14);}}},g=>{
+ [[660,1446,'#7a5a3a'],[702,1450,'#8a6a45']].forEach(([x,y,c])=>{box(g,x,y,22,16,0,16,c);});});
+house('library',1120,1330,220,110,{wall:'#bcbfc3',roof:'#4f6690',wh:66,rh:50},g=>{
+ const s=P(1230,1385,66+50);const r=36;const gr=g.createLinearGradient(s[0]-r,0,s[0]+r,0);gr.addColorStop(0,'#7088b4');gr.addColorStop(.55,'#4f6690');gr.addColorStop(1,'#2f3f60');
  g.fillStyle='#384a6c';g.beginPath();g.ellipse(s[0],s[1],r,r*.42,0,0,7);g.fill();g.fillStyle=gr;g.beginPath();g.ellipse(s[0],s[1],r,r*1.05,0,Math.PI,0);g.ellipse(s[0],s[1],r,r*.42,0,0,Math.PI);g.fill();
  g.strokeStyle='rgba(255,255,255,.25)';g.lineWidth=1.5;for(let i=-2;i<=2;i++){g.beginPath();g.ellipse(s[0],s[1],Math.abs(i)*r/2.6+.1,r*1.05,0,Math.PI,0);g.stroke();}
  g.fillStyle='#d6b26a';g.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rr=i%2?5:12;g.lineTo(s[0]+Math.cos(a)*rr,s[1]-r-14+Math.sin(a)*rr);}g.fill();});
 B.library.top=66+50+50;
-house('cabin',700,1330,170,90,{wall:'#b98a5e',roof:'#5f7a4a',wh:54,rh:44,timber:true,ridge:'y',front:(f,w)=>camSign(f,w*.8,20,.85)},g=>{box(g,690,1395,18,14,0,14,'#7a5a3a');});
-house('pigeon',1210,700,100,70,{wall:'#cbbda6',roof:'#8a8378',wh:52,rh:40,ridge:'y'},g=>{onFront(g,1210,700,100,70,52,f=>{f.fillStyle='#2a1f16';for(let i=0;i<3;i++){f.beginPath();f.arc(30+i*20,-14+(i===1?-8:0),5,Math.PI,0);f.lineTo(30+i*20+5,-12+(i===1?-8:0));f.lineTo(30+i*20-5,-12+(i===1?-8:0));f.fill();}});});
+house('cabin',420,720,170,90,{wall:'#b98a5e',roof:'#5f7a4a',wh:54,rh:44,timber:true,ridge:'y',front:(f,w)=>camSign(f,w*.8,20,.85)},g=>{box(g,410,785,18,14,0,14,'#7a5a3a');});
+house('pigeon',700,700,100,70,{wall:'#cbbda6',roof:'#8a8378',wh:52,rh:40,ridge:'y'},g=>{onFront(g,700,700,100,70,52,f=>{f.fillStyle='#2a1f16';for(let i=0;i<3;i++){f.beginPath();f.arc(30+i*20,-14+(i===1?-8:0),5,Math.PI,0);f.lineTo(30+i*20+5,-12+(i===1?-8:0));f.lineTo(30+i*20-5,-12+(i===1?-8:0));f.fill();}});});
 /* clock tower */
-{const x=440,y=720,w=120,d=90,wh=230,rh=110;shadowOf(x,y,w,d,wh+60);
+{const x=390,y=1170,w=120,d=90,wh=230,rh=110;shadowOf(x,y,w,d,wh+60);
  reg('tower',x,y,w,d,wh+rh+30,g=>{
   box(g,x,y,w,d,0,wh,'#b4aca0',{noTop:1});
   box(g,x-6,y-6,w+12,d+12,wh-14,14,'#9c9488');
@@ -621,9 +626,9 @@ house('pigeon',1210,700,100,70,{wall:'#cbbda6',roof:'#8a8378',wh:52,rh:40,ridge:
   onSide(g,x,y,w,d,wh,f=>{bricks(f,d,wh,'rgba(0,0,0,.2)',12);win(f,d/2-8,50,16,26);win(f,d/2-8,120,16,26);f.fillStyle='rgba(0,0,0,.2)';f.fillRect(0,wh-8,d,8);});
   const a=pyr(g,x,y,w,d,wh,rh,'#4a3329');g.strokeStyle='#d6b26a';g.lineWidth=3;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(a[0],a[1]-20);g.stroke();g.fillStyle='#d6b26a';g.beginPath();g.arc(a[0],a[1]-22,4,0,7);g.fill();
  },true);B.tower.top=wh+rh+26;
- lights.push([500,812,14,70],[x+36,y+d,wh-100,40],[x+w-36,y+d,wh-100,40]);}
+ lights.push([450,1262,14,70],[x+36,y+d,wh-100,40],[x+w-36,y+d,wh-100,40]);}
 /* watchtower */
-{const x=700,y=700,w=80,d=60,ph=150;shadowOf(x,y,w,d,ph+70);
+{const x=1220,y=700,w=80,d=60,ph=150;shadowOf(x,y,w,d,ph+70);
  reg('watch',x,y,w,d,ph+90,g=>{
   const post=(px,py)=>box(g,px,py,9,9,0,ph,'#5a4130');
   post(x+4,y+4);post(x+w-13,y+4);
@@ -635,7 +640,7 @@ house('pigeon',1210,700,100,70,{wall:'#cbbda6',roof:'#8a8378',wh:52,rh:40,ridge:
   onSide(g,x-8,y-8,w+16,d+16,ph+32,f=>{f.fillStyle='#2a1e14';for(let i=0;i<5;i++)f.fillRect(i*(d+16)/4-2,0,4,24);});
   pyr(g,x-4,y-4,w+8,d+8,ph+46,40,'#3d2a23',8);
   [[x-4,y-4],[x+w-4,y-4],[x-4,y+d-4],[x+w-4,y+d-4]].forEach(([px,py])=>box(g,px,py,8,8,ph+32,16,'#4a3524'));
- },true);B.watch.top=ph+90;lights.push([740,760,ph+20,50]);flags.push([740,730,ph+86,'#a83c2c']);}
+ },true);B.watch.top=ph+90;lights.push([1260,760,ph+20,50]);flags.push([1260,730,ph+86,'#a83c2c']);}
 /* plaza statue */
 {const x=970,y=1040,w=60,d=34;shadowOf(x,y,w,d,40);
  reg('plaza',x,y,w,d,140,g=>{box(g,x-8,y-8,w+16,d+16,0,10,'#a8a092');box(g,x,y,w,d,10,22,'#b7b0a3');box(g,x-4,y-4,w+8,d+8,32,6,'#cfc8ba');
@@ -686,7 +691,7 @@ const oak=mk(80,96,(g)=>{g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(40
 function dseg(x,y,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy);}
 function near(x,y){if(x>1440&&y>30&&y<520)return true;for(let i=1;i<NROAD.length;i++)if(dseg(x,y,NROAD[i-1],NROAD[i])<56)return true;if(y>500&&y<640)return true;if(Math.abs(x-1000)<70&&y>400)return true;for(const k in B){const b=B[k];if(x>b.x-60&&x<b.x+b.w+60&&y>b.y-60&&y<b.y+b.d+60)return true;}return false;}
 for(let i=0;i<170;i++){const x=20+rnd()*1960,y=Y0+40+rnd()*(540-Y0-40);if(near(x,y))continue;bb(pine[i%3],x,y,32,104);}
-[[230,700],[290,940],[650,1000],[780,1230],[300,1440],[640,1450],[1440,1480],[1700,1450],[1760,980],[1300,1000],[1720,700],[620,880],[1200,1220],[230,1080],[1770,1200]].forEach(([x,y])=>bb(oak,x,y,40,90));
+[[230,700],[290,940],[650,1000],[780,1230],[300,1440],[585,1490],[1440,1480],[1700,1450],[1760,980],[1300,1000],[1720,700],[620,880],[1200,1220],[230,1080],[1770,1200]].forEach(([x,y])=>bb(oak,x,y,40,90));
 
 /* ---------- ground ---------- */window.__st='ground';
 const ground=mk(WW,WH,(g)=>{
@@ -695,7 +700,7 @@ const ground=mk(WW,WH,(g)=>{
  g.fillStyle='#93a86a';g.fillRect(164,600,1672,920);
  for(let i=0;i<2200;i++){const x=164+rnd()*1672,y=600+rnd()*920;g.fillStyle=['#9fb276','#87a060','#a6b57e','#7f9a58'][i%4];g.beginPath();g.ellipse(x,y,3+rnd()*12,2+rnd()*5,0,0,7);g.fill();}
  window.__st='ground:roads';const road=(pts,w,c)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();};
- const roads=[[[1000,610],[1000,1330]],[[1000,1060],[500,960],[500,830]],[[1000,1060],[1490,960],[1490,850]],[[1000,1060],[450,1180],[450,1300]],[[1000,1060],[1540,1180],[1540,1300]],[[1000,720],[740,760]],[[1000,720],[1260,770]],[[1000,1442],[1000,1500]],[[1000,1442],[1240,1442]],[[1000,1442],[785,1442]],[[1000,600],[1000,470]],NROAD];
+ const roads=[[[1000,610],[1000,1330]],[[1000,1060],[500,960],[500,830]],[[1000,1060],[1490,960],[1490,850]],[[1000,1060],[450,1180],[450,1300]],[[1000,1060],[1540,1180],[1540,1300]],[[1000,720],[750,760],[750,792]],[[1000,720],[1260,770]],[[1000,1442],[1000,1500]],[[1000,1442],[1240,1442]],[[1000,1442],[760,1442]],[[1000,600],[1000,470]],NROAD];
  roads.forEach(r=>road(r,52,'#b39e78'));roads.forEach(r=>road(r,42,'#d8c69e'));
  window.__st='ground:speckle';const ID=g.getImageData(0,0,WW,WH).data;for(let i=0;i<5000;i++){const x=rnd()*WW,y=rnd()*WH;const o=((y|0)*WW+(x|0))*4,d=[ID[o],ID[o+1]];if(d[0]>210&&d[0]<222&&d[1]>190){g.fillStyle=rnd()<.5?'#c6b38c':'#e6d7b2';g.fillRect(x,y,5,3);}}
  g.fillStyle='#d8c69e';g.beginPath();g.arc(1000,1060,160,0,7);g.fill();
@@ -767,16 +772,16 @@ function camSign(g,x,y,s){g.save();g.translate(x,y);g.scale(s,s);g.fillStyle='#3
 function crestAt(g,x,y,s){g.save();g.translate(x,y);g.scale(s,s);g.fillStyle='#1f4f4b';g.strokeStyle='#d6b26a';g.lineWidth=2;g.beginPath();g.moveTo(0,-20);g.lineTo(17,-14);g.lineTo(17,0);g.bezierCurveTo(17,11,9,18,0,21);g.bezierCurveTo(-9,18,-17,11,-17,0);g.lineTo(-17,-14);g.closePath();g.fill();g.stroke();g.fillStyle='#d6b26a';g.beginPath();g.moveTo(0,-13);g.lineTo(3,-2);g.lineTo(13,1);g.lineTo(3,4);g.lineTo(0,15);g.lineTo(-3,4);g.lineTo(-13,1);g.lineTo(-3,-2);g.fill();g.restore();}
 const B={};
 function bld(id,x,y,w,d,o,extra){const H=o.wh+o.rh+40;prop(x,y,w,d,H,24,(g)=>{house(g,w,d,o);extra&&extra(g,w,d);});B[id]={x,y,w,d,top:y+d*.35-o.wh-o.rh};const n=Math.max(2,Math.round(w/60));for(let i=0;i<n;i++){const wx=x+(i+.5)*w/n;if(Math.abs(wx-(x+w/2))<26)continue;lights.push([wx,y+d-o.wh+20,46,'#f2a050']);}lights.push([x+w/2,y+d-10,60,'#f0a048']);}
-bld('barracks',1120,1330,240,90,{wall:'#cdbb9f',roof:'#8a5440',roofD:'#643a2c',wh:62,rh:56,timber:true},(g,w)=>{crestAt(g,w/2,28-62,1.1);});
-bld('cabin',700,1330,170,90,{wall:'#b98a5e',roof:'#5f7a4a',roofD:'#455a36',wh:56,rh:50,timber:true},(g,w)=>{camSign(g,w*.8,28-56+20,.9);});
+bld('barracks',1420,1170,240,90,{wall:'#cdbb9f',roof:'#8a5440',roofD:'#643a2c',wh:62,rh:56,timber:true},(g,w)=>{crestAt(g,w/2,28-62,1.1);});
+bld('cabin',420,720,170,90,{wall:'#b98a5e',roof:'#5f7a4a',roofD:'#455a36',wh:56,rh:50,timber:true},(g,w)=>{camSign(g,w*.8,28-56+20,.9);});
 bld('forge',1390,730,200,100,{wall:'#aaa49b',roof:'#5a7584',roofD:'#3f5562',wh:60,rh:52,chim:true},(g,w,d)=>{g.fillStyle='#d6b26a';g.beginPath();g.arc(w-24,d-60+18,9,0,7);g.fill();g.fillStyle='#5d5953';g.beginPath();g.arc(w-24,d-60+18,4,0,7);g.fill();});
-bld('guild',330,1180,240,100,{wall:'#d6c19c',roof:'#a8513a',roofD:'#7a3a29',wh:60,rh:54,timber:true},(g,w,d)=>{const cs=['#a83c2c','#d6b26a','#2f7f7a'];for(let i=0;i<3;i++){g.fillStyle=cs[i];g.beginPath();g.moveTo(14+i*76,d-46);g.lineTo(66+i*76,d-46);g.lineTo(72+i*76,d-34);g.lineTo(8+i*76,d-34);g.fill();}});
-bld('library',1430,1170,220,110,{wall:'#bcbfc3',roof:'#4f6690',roofD:'#384a6c',wh:66,rh:60},(g,w,d)=>{const ry=d*.35-66-60;g.fillStyle='#384a6c';g.beginPath();g.arc(w/2,ry+4,34,Math.PI,0);g.fill();g.fillStyle='#d6b26a';g.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,r=i%2?5:12;g.lineTo(w/2+Math.cos(a)*r,ry-12+Math.sin(a)*r);}g.fill();});
-bld('pigeon',1210,700,100,70,{wall:'#cbbda6',roof:'#8a8378',roofD:'#6a645a',wh:52,rh:40},(g,w)=>{g.fillStyle='#2a1f16';for(let i=0;i<3;i++){g.beginPath();g.arc(22+i*28,-30,6,Math.PI,0);g.fill();}});
+bld('guild',640,1330,240,100,{wall:'#d6c19c',roof:'#a8513a',roofD:'#7a3a29',wh:60,rh:54,timber:true},(g,w,d)=>{const cs=['#a83c2c','#d6b26a','#2f7f7a'];for(let i=0;i<3;i++){g.fillStyle=cs[i];g.beginPath();g.moveTo(14+i*76,d-46);g.lineTo(66+i*76,d-46);g.lineTo(72+i*76,d-34);g.lineTo(8+i*76,d-34);g.fill();}});
+bld('library',1120,1330,220,110,{wall:'#bcbfc3',roof:'#4f6690',roofD:'#384a6c',wh:66,rh:60},(g,w,d)=>{const ry=d*.35-66-60;g.fillStyle='#384a6c';g.beginPath();g.arc(w/2,ry+4,34,Math.PI,0);g.fill();g.fillStyle='#d6b26a';g.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,r=i%2?5:12;g.lineTo(w/2+Math.cos(a)*r,ry-12+Math.sin(a)*r);}g.fill();});
+bld('pigeon',700,700,100,70,{wall:'#cbbda6',roof:'#8a8378',roofD:'#6a645a',wh:52,rh:40},(g,w)=>{g.fillStyle='#2a1f16';for(let i=0;i<3;i++){g.beginPath();g.arc(22+i*28,-30,6,Math.PI,0);g.fill();}});
 // tower
-{const x=440,y=720,w=120,d=90,wh=230,rh=110;prop(x,y,w,d,wh+rh+30,24,(g)=>{shadow(g,w,d);const ey=d-wh;g.fillStyle='#b4aca0';g.fillRect(0,ey,w,wh);g.strokeStyle='rgba(0,0,0,.2)';for(let yy=ey+10;yy<d;yy+=12){g.beginPath();g.moveTo(0,yy);g.lineTo(w,yy);g.stroke();}g.fillStyle='rgba(0,0,0,.2)';g.fillRect(w*.7,ey,w*.3,wh);g.fillStyle='#efe6d2';g.beginPath();g.arc(w/2,ey+44,24,0,7);g.fill();g.strokeStyle='#2a2422';g.lineWidth=3;g.stroke();g.beginPath();g.moveTo(w/2,ey+44);g.lineTo(w/2,ey+28);g.moveTo(w/2,ey+44);g.lineTo(w/2+13,ey+50);g.stroke();for(let i=0;i<2;i++){g.fillStyle='#2a1f16';g.fillRect(24+i*52,ey+100,20,30);g.fillStyle='#a9cfe0';g.fillRect(27+i*52,ey+103,14,24);}g.fillStyle='#24180f';g.fillRect(w/2-14,d-34,28,34);g.fillStyle='#8a5a34';g.fillRect(w/2-10,d-30,20,30);g.fillStyle='#3d2a23';g.beginPath();g.moveTo(-12,ey+4);g.lineTo(w+12,ey+4);g.lineTo(w/2,ey-rh);g.fill();g.fillStyle='#5a3f34';g.beginPath();g.moveTo(-12,ey+4);g.lineTo(w/2,ey+4);g.lineTo(w/2,ey-rh);g.fill();g.strokeStyle='#d6b26a';g.lineWidth=3;g.beginPath();g.moveTo(w/2,ey-rh);g.lineTo(w/2,ey-rh-18);g.stroke();});B.tower={x,y,w,d,top:y+d-wh-rh-18};lights.push([500,y+d-12,70,'#f0a048'],[x+34,y+d-wh+115,40,'#f2a050'],[x+86,y+d-wh+115,40,'#f2a050']);}
+{const x=390,y=1170,w=120,d=90,wh=230,rh=110;prop(x,y,w,d,wh+rh+30,24,(g)=>{shadow(g,w,d);const ey=d-wh;g.fillStyle='#b4aca0';g.fillRect(0,ey,w,wh);g.strokeStyle='rgba(0,0,0,.2)';for(let yy=ey+10;yy<d;yy+=12){g.beginPath();g.moveTo(0,yy);g.lineTo(w,yy);g.stroke();}g.fillStyle='rgba(0,0,0,.2)';g.fillRect(w*.7,ey,w*.3,wh);g.fillStyle='#efe6d2';g.beginPath();g.arc(w/2,ey+44,24,0,7);g.fill();g.strokeStyle='#2a2422';g.lineWidth=3;g.stroke();g.beginPath();g.moveTo(w/2,ey+44);g.lineTo(w/2,ey+28);g.moveTo(w/2,ey+44);g.lineTo(w/2+13,ey+50);g.stroke();for(let i=0;i<2;i++){g.fillStyle='#2a1f16';g.fillRect(24+i*52,ey+100,20,30);g.fillStyle='#a9cfe0';g.fillRect(27+i*52,ey+103,14,24);}g.fillStyle='#24180f';g.fillRect(w/2-14,d-34,28,34);g.fillStyle='#8a5a34';g.fillRect(w/2-10,d-30,20,30);g.fillStyle='#3d2a23';g.beginPath();g.moveTo(-12,ey+4);g.lineTo(w+12,ey+4);g.lineTo(w/2,ey-rh);g.fill();g.fillStyle='#5a3f34';g.beginPath();g.moveTo(-12,ey+4);g.lineTo(w/2,ey+4);g.lineTo(w/2,ey-rh);g.fill();g.strokeStyle='#d6b26a';g.lineWidth=3;g.beginPath();g.moveTo(w/2,ey-rh);g.lineTo(w/2,ey-rh-18);g.stroke();});B.tower={x,y,w,d,top:y+d-wh-rh-18};lights.push([450,y+d-12,70,'#f0a048'],[x+34,y+d-wh+115,40,'#f2a050'],[x+86,y+d-wh+115,40,'#f2a050']);}
 // watchtower
-{const x=700,y=700,w=80,d=60,wh=170;prop(x,y,w,d,wh+70,30,(g)=>{shadow(g,w,d);const tp=d-wh;g.strokeStyle='#4a3524';g.lineWidth=7;[[6,d],[w-6,d]].forEach(([px])=>{g.beginPath();g.moveTo(px,d);g.lineTo(px+(px<w/2?8:-8),tp);g.stroke();});g.lineWidth=4;for(let k=0;k<3;k++){const a=d-k*50,b=d-(k+1)*50;g.beginPath();g.moveTo(10,a);g.lineTo(w-10,b);g.moveTo(w-10,a);g.lineTo(10,b);g.stroke();}g.fillStyle='#6b4a32';g.fillRect(-8,tp-30,w+16,34);g.fillStyle='#4a3524';g.fillRect(-8,tp,w+16,6);for(let i=0;i<6;i++){g.fillStyle='#3a2a1c';g.fillRect(-6+i*(w+12)/5,tp-30,4,30);}g.fillStyle='#3d2a23';g.beginPath();g.moveTo(-16,tp-30);g.lineTo(w+16,tp-30);g.lineTo(w/2,tp-66);g.fill();});B.watch={x,y,w,d,top:y+d-wh-66};lights.push([740,y+d-wh-14,50,'#f2a050']);flags.push([x+w/2,y+d-wh-66,'#a83c2c']);}
+{const x=1220,y=700,w=80,d=60,wh=170;prop(x,y,w,d,wh+70,30,(g)=>{shadow(g,w,d);const tp=d-wh;g.strokeStyle='#4a3524';g.lineWidth=7;[[6,d],[w-6,d]].forEach(([px])=>{g.beginPath();g.moveTo(px,d);g.lineTo(px+(px<w/2?8:-8),tp);g.stroke();});g.lineWidth=4;for(let k=0;k<3;k++){const a=d-k*50,b=d-(k+1)*50;g.beginPath();g.moveTo(10,a);g.lineTo(w-10,b);g.moveTo(w-10,a);g.lineTo(10,b);g.stroke();}g.fillStyle='#6b4a32';g.fillRect(-8,tp-30,w+16,34);g.fillStyle='#4a3524';g.fillRect(-8,tp,w+16,6);for(let i=0;i<6;i++){g.fillStyle='#3a2a1c';g.fillRect(-6+i*(w+12)/5,tp-30,4,30);}g.fillStyle='#3d2a23';g.beginPath();g.moveTo(-16,tp-30);g.lineTo(w+16,tp-30);g.lineTo(w/2,tp-66);g.fill();});B.watch={x,y,w,d,top:y+d-wh-66};lights.push([1260,y+d-wh-14,50,'#f2a050']);flags.push([x+w/2,y+d-wh-66,'#a83c2c']);}
 // plaza statue + brazier
 prop(970,1040,60,34,120,20,(g,w,d)=>{shadow(g,w,d);g.fillStyle='#b7b0a3';g.fillRect(0,-10,w,d+10);g.fillStyle='#cfc8ba';g.fillRect(-4,-18,w+8,12);g.fillStyle='#7f8c88';g.beginPath();g.moveTo(w/2-14,-18);g.lineTo(w/2-10,-80);g.lineTo(w/2+10,-80);g.lineTo(w/2+16,-18);g.fill();g.beginPath();g.ellipse(w/2,-88,9,10,0,0,7);g.fill();g.strokeStyle='#7f8c88';g.lineWidth=5;g.beginPath();g.moveTo(w/2+8,-70);g.lineTo(w/2+24,-96);g.stroke();g.fillStyle='#d6b26a';g.fillRect(w/2+20,-108,9,12);});
 B.plaza={x:970,y:1040,w:60,d:34,top:1040-120};fires.push([1029,936,.45]);lights.push([1029,930,150,'#ff9a48']);
@@ -799,7 +804,7 @@ const oak=mk(80,96,(g)=>{g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(40
 function dseg(x,y,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy);}
 function near(x,y){if(x>1440&&y>30&&y<520)return true;for(let i=1;i<NROAD.length;i++)if(dseg(x,y,NROAD[i-1],NROAD[i])<56)return true;if(y>520&&y<640)return true;if(Math.abs(x-1000)<70&&y>400)return true;for(const k in B){const b=B[k];if(x>b.x-70&&x<b.x+b.w+70&&y>b.y-40&&y<b.y+b.d+90)return true;}return false;}
 for(let i=0;i<170;i++){const x=20+rnd()*1960,y=Y0+170+rnd()*(540-Y0-170);if(near(x,y))continue;const s=pine[i%3];props.push({spr:s,dx:x-32,dy:y-104,base:y});}
-[[230,700],[290,940],[650,1000],[780,1230],[300,1440],[640,1450],[1440,1480],[1700,1450],[1760,980],[1300,1000],[1720,700],[620,880],[1200,1220],[230,1080],[1770,1200]].forEach(([x,y])=>props.push({spr:oak,dx:x-40,dy:y-90,base:y}));
+[[230,700],[290,940],[650,1000],[780,1230],[300,1440],[585,1490],[1440,1480],[1700,1450],[1760,980],[1300,1000],[1720,700],[620,880],[1200,1220],[230,1080],[1770,1200]].forEach(([x,y])=>props.push({spr:oak,dx:x-40,dy:y-90,base:y}));
 
 props.sort((a,b)=>a.base-b.base);
 return{props,lights,fires,flags,B};})();
@@ -1103,7 +1108,7 @@ function render3D(){
  // forge smoke
  {const sm=P(B.forge.smoke[0],B.forge.smoke[1],B.forge.smoke[2]);smoke.forEach(s0=>{const k=(s0+T*.12)%1;ctx.fillStyle=`rgba(150,145,140,${.35*(1-k)})`;ctx.beginPath();ctx.arc(sm[0]+Math.sin(k*6+T)*6+k*30,sm[1]-k*110,6+k*18,0,7);ctx.fill();});}
  // pigeons
- {const pc=P(1260,735,B.pigeon.top+40);for(let i=0;i<4;i++){const an=T*.9+i*1.57,bx=pc[0]+Math.cos(an)*70,by=pc[1]+Math.sin(an)*26,fl=Math.sin(T*14+i)*4;ctx.strokeStyle='#ffffff';ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(bx-6,by-fl);ctx.lineTo(bx,by);ctx.lineTo(bx+6,by-fl);ctx.stroke();}}
+ {const pc=P(750,735,B.pigeon.top+40);for(let i=0;i<4;i++){const an=T*.9+i*1.57,bx=pc[0]+Math.cos(an)*70,by=pc[1]+Math.sin(an)*26,fl=Math.sin(T*14+i)*4;ctx.strokeStyle='#ffffff';ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(bx-6,by-fl);ctx.lineTo(bx,by);ctx.lineTo(bx+6,by-fl);ctx.stroke();}}
  // dusk grade + lights
  ctx.fillStyle='rgba(255,236,190,.06)';ctx.fillRect(cx,cy,vw,vh);
  ctx.globalCompositeOperation='lighter';
@@ -1142,7 +1147,7 @@ function render2D(){
  // forge smoke
  smoke.forEach(s0=>{const k=(s0+T*.12)%1;ctx.fillStyle=`rgba(150,145,140,${.35*(1-k)})`;ctx.beginPath();ctx.arc(1548+Math.sin(k*6+T)*6+k*30,G2.B.forge.top+20-k*110,6+k*18,0,7);ctx.fill();});
  // pigeons
- for(let i=0;i<4;i++){const an=T*.9+i*1.57,bx=1260+Math.cos(an)*70,by=G2.B.pigeon.top-30+Math.sin(an)*26,fl=Math.sin(T*14+i)*4;ctx.strokeStyle='#ffffff';ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(bx-6,by-fl);ctx.lineTo(bx,by);ctx.lineTo(bx+6,by-fl);ctx.stroke();}
+ for(let i=0;i<4;i++){const an=T*.9+i*1.57,bx=750+Math.cos(an)*70,by=G2.B.pigeon.top-30+Math.sin(an)*26,fl=Math.sin(T*14+i)*4;ctx.strokeStyle='#ffffff';ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(bx-6,by-fl);ctx.lineTo(bx,by);ctx.lineTo(bx+6,by-fl);ctx.stroke();}
  // dusk grade + lights
  ctx.fillStyle='rgba(255,236,190,.06)';ctx.fillRect(cx,cy,vw,vh);
  ctx.globalCompositeOperation='lighter';
@@ -1201,9 +1206,10 @@ function openPanel(p){
  curP=p;$('pPlace').textContent=`${p.zone==='in'?'灰石城・核心能力':'牆外荒野・經歷'}・${p.name}`;$('pPos').textContent=`${PL.indexOf(p)+1} / ${PL.length}`;
  let h=`<h2>${p.topic}</h2><p class="period">${p.work?`<b>代表作</b>${p.work}`:p.period}</p>`;
  if(p.mail)h+=`<p class="lead">${p.lead}</p><p class="lead">歡迎來信聊聊合作或職缺：<br><a href="mailto:jimmy1992419@gmail.com" style="color:#c4561a;font-weight:700;font-size:18px">jimmy1992419@gmail.com</a></p>`;else h+=`<p class="lead">${p.lead}</p>`;
- const cs=p.cards||p.stats;if(cs)h+=`<div class="stats${p.cards?' three':''}">${cs.map(s=>`<div class="stat${/[^0-9.,+＋%$NT 萬間件項場]/.test(s[0])?' word':''}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>`;
- if(p.imgs)h+=`<div class="gal${p.imgs.length===1?' one':''}">${p.imgs.map(m=>`<figure><img src="${m[0]}" alt="${m[1]}" loading="lazy"><figcaption>${m[1]}</figcaption></figure>`).join('')}</div>`;
- if(p.how)h+=`<h3>我怎麼做</h3><ul>${p.how.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+ const cs=p.cards||p.stats;if(cs)h+=`<div class="stats${p.cards&&p.cards.length===3?' three':''}${p.cards&&p.cards.length===1?' solo':''}">${cs.map(s=>`<div class="stat${/[^0-9.,+＋%$NT 萬間件項場]/.test(s[0])?' word':''}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>`;
+ if(p.partners)h+=`<h3>合作廠商</h3><p class="partners">${p.partners}</p>`;
+ if(p.imgs){const g=`<div class="gal${p.imgs.length===1?' one':''}">${p.imgs.map(m=>`<figure><img src="${m[0]}" alt="${m[1]}" loading="lazy"${m[2]?` style="object-position:center ${m[2]}"`:''}><figcaption>${m[1]}</figcaption></figure>`).join('')}</div>`;h+=p.imgs.length>1?`<div class="car">${g}<button class="cv l" aria-label="上一張">‹</button><button class="cv r" aria-label="下一張">›</button><span class="cn">1 / ${p.imgs.length}</span></div>`:g;}
+ if(p.how)h+=`<h3>${p.howT||'我怎麼做'}</h3><ul>${p.how.map(x=>`<li>${x}</li>`).join('')}</ul>`;
  if(p.radar)h+=radar();
  if(p.steps)h+=`<h3>四步工作法</h3><ul class="steps">${p.steps.map(s=>`<li>${s}</li>`).join('')}</ul>`;
  if(p.items)h+=`<h3>${p.h}</h3><ul>${p.items.map(s=>`<li>${s}</li>`).join('')}</ul>`;
@@ -1231,12 +1237,15 @@ $('pPrev').onclick=()=>navPanel(-1);$('pNext').onclick=()=>navPanel(1);
  pn.addEventListener('touchend',end);pn.addEventListener('touchcancel',end);})();
 function goTo(id){const p=PL.find(q=>q.id===id);S.x=p.x;S.y=Math.min(1500,p.y+14);S.dir='u';target=null;openPanel(p);}
 $('pClose').onclick=closePanel;
-$('pBody').addEventListener('click',e=>{const im=e.target.closest('.gal img');if(im){$('lb').querySelector('img').src=im.src;$('lb').hidden=false;return;}const b=e.target.closest('[data-go]');if(b){closePanel();goTo(b.dataset.go);}});
+function carSync(c){const g=c.querySelector('.gal'),n=g.children.length,i=Math.round(g.scrollLeft/Math.max(1,g.clientWidth));c.querySelector('.cn').textContent=(i+1)+' / '+n;c.querySelector('.cv.l').disabled=i<=0;c.querySelector('.cv.r').disabled=i>=n-1;}
+new MutationObserver(()=>$('pBody').querySelectorAll('.car').forEach(c=>{if(c.dataset.on)return;c.dataset.on=1;const g=c.querySelector('.gal');g.addEventListener('scroll',()=>carSync(c),{passive:true});carSync(c);})).observe($('pBody'),{childList:true,subtree:true});
+$('pBody').addEventListener('click',e=>{const cv=e.target.closest('.cv');if(cv){const g=cv.parentNode.querySelector('.gal');g.scrollBy({left:(cv.classList.contains('l')?-1:1)*g.clientWidth,behavior:'smooth'});return;}const im=e.target.closest('.gal img');if(im){$('lb').querySelector('img').src=im.src;$('lb').hidden=false;return;}const b=e.target.closest('[data-go]');if(b){closePanel();goTo(b.dataset.go);}});
 $('lb').onclick=()=>{$('lb').hidden=true;};
 function toast(m,ms){const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.opacity=0,ms||2600);}
 
 /* ---------- list ---------- */
 const LOG=[
+ ['v4.5','2026-12-18',['牆內八站改為繞廣場順時針的動線：篝火廣場→齒輪工坊→吟遊劇場→星圖書閣→盟約商會→黎明鐘塔→旅人小屋→信鴿驛站','各站內容依最新簡報改寫，多張作品圖改為可左右切換的照片輪播','鐘塔名稱改回「黎明鐘塔」，旅人小屋加入攝影作品']],
  ['v4.4','2026-12-17',['牆外四個營地的介紹全面改寫：補上各段工作重點、合作品牌與關鍵詞','牆內各站用詞同步調整：Omi 一日策展、三次大型展覽、AI 讀書會召集人、開發過 300+ 間廠商']],
  ['v4.3','2026-12-16',['牆內重新規劃：鐘塔改名「秩序鐘塔」並對應結構化邏輯思考，新增「旅人小屋」介紹攝影與語言能力','每一站改為統一格式：代表作、三張成果卡、作品圖、我怎麼做、展現特質','各站內容對應作品集簡報，更新廠商開發 300+ 間、會員註冊 2.4 萬+ 等成果']],
  ['v4.2','2026-12-14',['角色建立畫面固定版面：對話框與角色資料卡高度不再隨文字展開而變動，角色大小保持一致']],
